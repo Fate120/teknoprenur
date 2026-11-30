@@ -1,0 +1,2729 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANTRILESS — Dashboard Manajemen Outlet</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'brand-green': '#0F5B46',
+            'canvas-bg': '#F9FAFB',
+            'sidebar-bg': '#F2F7F4',
+            'success-bg': '#DCFCE7',
+            'success-text': '#0F5B46',
+            'warning-bg': '#FEF3C7',
+            'warning-text': '#92400E',
+            'danger-bg': '#FEE2E2',
+            'danger-text': '#B91C1C',
+            'light-primary': '#0F5B46',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#D8EFE5',
+            'light-on-primary-container': '#003829',
+            'light-secondary': '#4B6459',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#CDE9DB',
+            'light-on-secondary-container': '#1D352C',
+            'light-tertiary': '#602822',
+            'light-on-tertiary': '#FFFFFF',
+            'light-tertiary-container': '#FFDAD5',
+            'light-on-tertiary-container': '#551F1A',
+            'light-error': '#B91C1C',
+            'light-on-error': '#FFFFFF',
+            'light-error-container': '#FEE2E2',
+            'light-on-error-container': '#7F1D1D',
+            'light-background': '#F9FAFB',
+            'light-on-background': '#191C1D',
+            'light-surface': '#F9FAFB',
+            'light-surface-dim': '#E1E3E4',
+            'light-surface-bright': '#FFFFFF',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F3F4F5',
+            'light-surface-container': '#EDEEEF',
+            'light-surface-container-high': '#E7E8E9',
+            'light-surface-container-highest': '#E1E3E4',
+            'light-on-surface': '#191C1D',
+            'light-surface-variant': '#E9F3EC',
+            'light-on-surface-variant': '#3F4944',
+            'light-outline': '#6F7974',
+            'light-outline-variant': '#D5DDD8',
+            'light-inverse-surface': '#2E3132',
+            'light-inverse-on-surface': '#F0F1F2',
+            'light-inverse-primary': '#90D4B9',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '20px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '24px',
+            'page-margin': '24px',
+          },
+          fontFamily: {
+            'display': ['"Red Hat Text"', 'sans-serif'],
+            'headline': ['"Red Hat Text"', 'sans-serif'],
+            'title': ['"Instrument Sans"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'label': ['"Instrument Sans"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+            'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+            'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+            'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+            'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+            'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'surface-enter': '200ms',
+            'surface-exit': '150ms',
+          },
+          transitionDelay: {
+            'state-change': '0ms',
+            'surface-enter': '0ms',
+            'surface-exit': '0ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+          },
+        },
+      },
+    };
+    if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+  </script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Text:wght@600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+    rel="stylesheet">
+  <style>
+    .material-symbols-outlined,
+    .material-symbols-rounded,
+    .material-symbols-sharp,
+    .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div id="root"></div>
+
+  <script type="text/babel"
+    data-stitch-original-script="ddf5ec12f858ab15===../../images/indomie_goreng_spesial.jpg|||dbd8c10f5f30fd89===../../images/es_teh_manis_jumbo.jpg|||f07775f973e75da0===../../images/pisang_bakar_keju_susu.jpg|||9634e88f89616ca6===../../images/mix_platers.jpg|||ddf5ec12f858ab15===../../images/indomie_goreng_spesial.jpg|||dbd8c10f5f30fd89===../../images/es_teh_manis_jumbo.jpg|||f07775f973e75da0===../../images/pisang_bakar_keju_susu.jpg|||17f0ac19ccfb03b4===../../images/bubur_ayam_telur.jpg|||f07775f973e75da0===../../images/pisang_bakar_keju_susu.jpg|||ddf5ec12f858ab15===../../images/indomie_goreng_spesial.jpg|||ddf5ec12f858ab15===../../images/indomie_goreng_spesial.jpg">
+      const { useState, useMemo } = React;
+
+      // =========================================================================
+      // INITIAL MOCK DATA (EXACT FROM PROMPT & SCREENSHOTS)
+      // =========================================================================
+
+      const TOP_MENU_ITEMS = [
+        {
+          id: 1,
+          name: "Indomie Goreng Spesial",
+          category: "Makanan Utama",
+          portions: "48 Porsi",
+          revenue: "Rp720.000",
+          progress: 88,
+          image: "https://lh3.googleusercontent.com/aida/ALJJyrACoB_f5Qzc81KJQ9-7sd6hLgTWuoGNTjujAO9PDfscp6fJbbeTPG5pU1W7Q50vHErXdCnWMAq-Lqive2QVlDcSPpYPOsNoqRvSx5sMO4yJg6VwnruY9Ib1zNJGzyLyrUsxdomD4mz-7d9u6bYtmbp6ST8QkPMm0ulVqqg0kVz8nWTFXmD8mstOK8wsQGzgUcIfQ66rFIXoZV7M4pFGSQ81G6jX3GiFw4Mr4gDnrb_oWwo46uwgzmQQc4kvYr3wuT4",
+        },
+        {
+          id: 2,
+          name: "Es Teh Manis Jumbo",
+          category: "Minuman",
+          portions: "76 Porsi",
+          revenue: "Rp304.000",
+          progress: 72,
+          image: "https://lh3.googleusercontent.com/aida/ALJJyrBwccd85YEVs-bxGZZ7sxd4rbSyqgU-Z2oO5eFLeIH10ZKUv7JI7uIbvFKKj2mMfRJvPvx8rBI4v44EkT3mOrOtA0ejJBT8EqWItp43dZhFHEvYRj4bRQD3H4VXOYtOM9PczHOZhdfzr-solEtCwxFxa0goz3cX8se7XN4Aq5OX23Sk1US_WUQCIHmVv68A7owXdk9-DLLKc2dYY1iRk2iUVkaKUXy1PQmqzpigiPtpmb_irJhoLn1xBnJamA",
+        },
+        {
+          id: 3,
+          name: "Pisang Bakar Keju Susu",
+          category: "Camilan",
+          portions: "34 Porsi",
+          revenue: "Rp408.000",
+          progress: 64,
+          image: "https://lh3.googleusercontent.com/aida/ALJJyrCjRCCPtLsiLMJj7rh3YygaE15YOLMGt6ZguZS3uCs5xF0tkL66MnpmXqzhlU9qb3RONVDerOr5dVjg8IaQoQ0RkdAuIXRKNKUfWfv97nFbWHfBiN2UfubiF0ZHSWTOM9vjg-r3my_BgLXKli3ebe206tR-Z5VqDDaEzjejBtfuYhlTaEmYlx6ussDbMV-S_V_eZZMZqYVC6rgTQe5ZQySYdjEYeqCnGI-keilXBPvdeii3bPSnevAsUdPC0shYGQ",
+        },
+        {
+          id: 4,
+          name: "Mix Platers",
+          category: "Makanan Utama",
+          portions: "28 Porsi",
+          revenue: "Rp420.000",
+          progress: 56,
+          image: "https://lh3.googleusercontent.com/aida/ALJJyrAz90qULS33d2ue0MPEFgcdo7DZrNMZBOGtUnOUcYEVm9KBkrv3XSF3UQPOnFeniyWgLlUUDapuXApMsPCeQXdO_HUsWZLqBLILjcMxJcbk-Sm5jbwwma7uc-LFGyDjBEUIrSqCzsU5jPrLHdG7NneW2hwSWTQZDjsaWIuTwTGuP0EEplL1JtmZbdL98WTfMoYoOe_ZuZL-iL3rJqaK36nXZILfY4VpeDDNpWwa8p2QVYp1tG8",
+        },
+      ];
+
+      const RECENT_TRANSACTIONS = [
+        { id: "#TRX-9482", table: "Meja 04", time: "18:45 WIB", items: "3x Indomie, 2x Es Teh", total: "Rp 29.000", status: "Selesai" },
+        { id: "#TRX-9481", table: "Meja 02", time: "18:32 WIB", items: "1x Nasi Goreng, 1x Kopi", total: "Rp 14.000", status: "Selesai" },
+        { id: "#TRX-9480", table: "Meja 08", time: "18:15 WIB", items: "2x Pisang Bakar, 2x Es Teh", total: "Rp 32.000", status: "Selesai" },
+        { id: "#TRX-9479", table: "Meja 01", time: "17:50 WIB", items: "4x Indomie Spesial", total: "Rp 60.000", status: "Selesai" },
+        { id: "#TRX-9478", table: "Meja 05", time: "17:35 WIB", items: "1x Mie Aceh, 1x Es Jeruk", total: "Rp 14.000", status: "Selesai" },
+      ];
+
+      const PEAK_HOUR_DATA = [
+        { hour: "12:00", value: 280 },
+        { hour: "13:00", value: 420 },
+        { hour: "14:00", value: 350 },
+        { hour: "15:00", value: 310 },
+        { hour: "16:00", value: 460 },
+        { hour: "17:00", value: 640 },
+        { hour: "18:00 (Peak)", value: 920, isPeak: true },
+        { hour: "19:00", value: 780 },
+        { hour: "20:00", value: 540 },
+      ];
+
+      const INITIAL_MENU_CATALOG = [
+        {
+          id: 1,
+          name: "Indomie Goreng Spesial",
+          category: "Makanan Berat",
+          price: 15000,
+          available: true,
+          image: "https://lh3.googleusercontent.com/aida/ALJJyrACoB_f5Qzc81KJQ9-7sd6hLgTWuoGNTjujAO9PDfscp6fJbbeTPG5pU1W7Q50vHErXdCnWMAq-Lqive2QVlDcSPpYPOsNoqRvSx5sMO4yJg6VwnruY9Ib1zNJGzyLyrUsxdomD4mz-7d9u6bYtmbp6ST8QkPMm0ulVqqg0kVz8nWTFXmD8mstOK8wsQGzgUcIfQ66rFIXoZV7M4pFGSQ81G6jX3GiFw4Mr4gDnrb_oWwo46uwgzmQQc4kvYr3wuT4",
+        },
+        {
+          id: 2,
+          name: "Es Teh Manis Jumbo",
+          category: "Minuman",
+          price: 5000,
+          available: true,
+          image: "https://lh3.googleusercontent.com/aida/ALJJyrBwccd85YEVs-bxGZZ7sxd4rbSyqgU-Z2oO5eFLeIH10ZKUv7JI7uIbvFKKj2mMfRJvPvx8rBI4v44EkT3mOrOtA0ejJBT8EqWItp43dZhFHEvYRj4bRQD3H4VXOYtOM9PczHOZhdfzr-solEtCwxFxa0goz3cX8se7XN4Aq5OX23Sk1US_WUQCIHmVv68A7owXdk9-DLLKc2dYY1iRk2iUVkaKUXy1PQmqzpigiPtpmb_irJhoLn1xBnJamA",
+        },
+        {
+          id: 3,
+          name: "Pisang Bakar Keju Susu",
+          category: "Camilan",
+          price: 12000,
+          available: true,
+          image: "https://lh3.googleusercontent.com/aida/ALJJyrCjRCCPtLsiLMJj7rh3YygaE15YOLMGt6ZguZS3uCs5xF0tkL66MnpmXqzhlU9qb3RONVDerOr5dVjg8IaQoQ0RkdAuIXRKNKUfWfv97nFbWHfBiN2UfubiF0ZHSWTOM9vjg-r3my_BgLXKli3ebe206tR-Z5VqDDaEzjejBtfuYhlTaEmYlx6ussDbMV-S_V_eZZMZqYVC6rgTQe5ZQySYdjEYeqCnGI-keilXBPvdeii3bPSnevAsUdPC0shYGQ",
+        },
+        {
+          id: 4,
+          name: "Bubur Ayam + Telur",
+          category: "Makanan Berat",
+          price: 16000,
+          available: false,
+          image: "https://lh3.googleusercontent.com/aida/ALJJyrAmOI_idKvCIZ-ANuK-EKCxSU6TR8szhL6NZUQQaEM9Td2vjmvG3VNMYuZFgP2yM21jrQii1tIFs6CiOkusuqDpY2dg1xon1UbIz-nf4RGMwTerQeWnQnXv_tPGyhdYwq30vg026RvJyrYWEMXdde8KdjtmxgJH6Hx82Z57gGsT4gm2gCmErIolbFaaDt725PaqEVefLv8_oGDQFVQSVBjvHmyDBmNQaJqlAbWn6nz7Xpvxeqw80E2LR4s",
+        },
+      ];
+
+      const INITIAL_QUEUE_ORDERS = [
+        {
+          id: "#A-14",
+          table: "Meja 02",
+          paymentStatus: "Lunas (Tunai)",
+          stage: "baru",
+          ctaLabel: "Konfirmasi Masuk Dapur",
+          ctaVariant: "destructive",
+          items: [
+            { name: "1x Indomie Goreng Spesial", station: "Dapur" },
+            { name: "1x Es Teh Manis", station: "Bar" },
+          ],
+        },
+        {
+          id: "#A-15",
+          table: "Meja 07",
+          paymentStatus: "Lunas (QRIS)",
+          stage: "baru",
+          ctaLabel: "Kirim ke Dapur",
+          ctaVariant: "primary",
+          items: [{ name: "1x Pisang Bakar Keju Cokelat", station: "Snack" }],
+          note: "Catatan: Susu kental manis dipisah",
+        },
+        {
+          id: "#A-16",
+          table: "Meja 05",
+          paymentStatus: "Lunas (Tunai)",
+          stage: "baru",
+          ctaLabel: "Konfirmasi Masuk Dapur",
+          ctaVariant: "destructive",
+          items: [
+            { name: "1x Mie Dok-Dok Spesial", station: "Dapur" },
+            { name: "1x Kerupuk Kaleng Putih", station: "Saji" },
+            { name: "1x Es Jeruk Peras Segar", station: "Bar" },
+          ],
+        },
+        {
+          id: "#A-11",
+          table: "Meja 03",
+          paymentStatus: "Lunas (Tunai)",
+          stage: "dimasak",
+          ctaLabel: "Tandai Siap Saji",
+          ctaVariant: "primary",
+          items: [
+            { name: "1x Nasi Goreng Spesial Warmindo", station: "Dimasak", note: "Catatan: Pedas sedang, ekstra acar timun" },
+            { name: "1x Kopi Susu Panas Klasik", station: "" },
+          ],
+        },
+        {
+          id: "#A-12",
+          table: "Meja 05",
+          paymentStatus: "Lunas (QRIS)",
+          stage: "dimasak",
+          ctaLabel: "Tandai Siap Saji",
+          ctaVariant: "primary",
+          items: [
+            { name: "1x Indomie Goreng Spesial", station: "", urgentNote: "Req: Lvl 3 Pedas, Telur 1/2 matang" },
+            { name: "2x Es Teh Manis Jumbo", station: "Bar" },
+            { name: "1x Pisang Bakar Keju", station: "Panggangan" },
+          ],
+        },
+        {
+          id: "#A-13",
+          table: "Meja 09",
+          paymentStatus: "Lunas",
+          stage: "dimasak",
+          ctaLabel: "Tandai Siap Saji",
+          ctaVariant: "primary",
+          items: [
+            { name: "1x Magelangan Pedas Manis", station: "", note: "Telur ceplok matang" },
+            { name: "1x Es Teh Manis", station: "Bar" },
+          ],
+        },
+        {
+          id: "#A-09",
+          table: "Meja 10",
+          paymentStatus: "Lunas (EDC)",
+          stage: "dimasak",
+          ctaLabel: "Tandai Siap Saji",
+          ctaVariant: "primary",
+          items: [
+            { name: "2x Mie Goreng Aceh Telur Dadar", station: "" },
+            { name: "1x Es Kopi Tarik", station: "" },
+          ],
+        },
+        {
+          id: "#A-10",
+          table: "Meja 08",
+          paymentStatus: "Siap Antar",
+          stage: "siap",
+          ctaLabel: "Pesanan Diantar / Selesai",
+          ctaVariant: "primary",
+          featuredItem: {
+            title: "Pisang Cokelat Keju",
+            subtitle: "1x Teh Hangat Melati",
+            tag: "Kejunya sedikit",
+            image: "https://lh3.googleusercontent.com/aida/ALJJyrCjRCCPtLsiLMJj7rh3YygaE15YOLMGt6ZguZS3uCs5xF0tkL66MnpmXqzhlU9qb3RONVDerOr5dVjg8IaQoQ0RkdAuIXRKNKUfWfv97nFbWHfBiN2UfubiF0ZHSWTOM9vjg-r3my_BgLXKli3ebe206tR-Z5VqDDaEzjejBtfuYhlTaEmYlx6ussDbMV-S_V_eZZMZqYVC6rgTQe5ZQySYdjEYeqCnGI-keilXBPvdeii3bPSnevAsUdPC0shYGQ",
+          },
+          runner: "Pramusaji: Andi Pratama",
+          runnerSub: "Dipanggil ke meja pengambilan",
+        },
+      ];
+
+      const INITIAL_INVENTORY = [
+        { sku: "SKU-001", name: "Indomie Goreng (Dus)", category: "Bahan Utama", stock: 12, unit: "Dus", minStock: 5, status: "Aman" },
+        { sku: "SKU-002", name: "Telur Ayam (Peti)", category: "Bahan Utama", stock: 2, unit: "Peti", minStock: 3, status: "Kritis / Menipis" },
+        { sku: "SKU-003", name: "Es Batu Kristal (Kantong)", category: "Minuman & Sirup", stock: 0, unit: "Kantong", minStock: 5, status: "Habis" },
+        { sku: "SKU-004", name: "Kecap Manis (Jerigen)", category: "Bumbu & Saus", stock: 8, unit: "Jerigen", minStock: 2, status: "Aman" },
+        { sku: "SKU-005", name: "Susu Kental Manis (Kaleng)", category: "Minuman & Sirup", stock: 14, unit: "Kaleng", minStock: 4, status: "Aman" },
+        { sku: "SKU-006", name: "Cabai Rawit (Kg)", category: "Bahan Utama", stock: 1.5, unit: "Kg", minStock: 2, status: "Kritis" },
+      ];
+
+      const INITIAL_MUTATIONS = [
+        { time: "Hari ini, 14:32", item: "SKU-001 - Indomie Goreng (Dus)", type: "Masuk", qty: "+5 Dus", staff: "Budi (Gudang)" },
+        { time: "Hari ini, 11:15", item: "SKU-003 - Es Batu Kristal (Kantong)", type: "Keluar (Terjual)", qty: "-8 Kantong", staff: "Siti (Kasir)" },
+        { time: "Kemarin, 21:00", item: "SKU-006 - Cabai Rawit (Kg)", type: "Penyesuaian (Opname)", qty: "-0.5 Kg", staff: "Ahmad (Supervisor)" },
+        { time: "Kemarin, 09:40", item: "SKU-004 - Kecap Manis (Jerigen)", type: "Masuk", qty: "+4 Jerigen", staff: "Budi (Gudang)" },
+      ];
+
+      const INITIAL_STAFF = [
+        { id: 1, initials: "BS", name: "Budi Santoso", pin: "•••• 1204", role: "Manajer", contact: "+62 813-9988-7766", status: "Aktif" },
+        { id: 2, initials: "SN", name: "Siti Nurhaliza", pin: "•••• 8832", role: "Supervisor", contact: "+62 811-2233-4455", status: "Aktif" },
+        { id: 3, initials: "RA", name: "Rian Ardiansyah", pin: "•••• 4411", role: "Kasir", contact: "+62 856-7788-9900", status: "Aktif" },
+        { id: 4, initials: "DP", name: "Dwi Prasetyo", pin: "•••• 9901", role: "Staf Gudang", contact: "+62 878-1122-3344", status: "Cuti" },
+      ];
+
+      const INITIAL_PAYMENT_METHODS = [
+        { id: "qris", name: "QRIS National Standard", desc: "Merchant ID: MID-998231049-ID", icon: "qr_code_2", enabled: true },
+        { id: "gopay", name: "GoPay Instant", desc: "Terhubung dengan Akun Utama", icon: "account_balance_wallet", enabled: true },
+        { id: "ovo", name: "OVO Digital Payment", desc: "Belum dikonfigurasi", icon: "payments", enabled: false },
+        { id: "dana", name: "DANA Wallet", desc: "Merchant ID: DANA-772819-CAFE", icon: "wallet", enabled: true },
+        { id: "bank", name: "Transfer Bank (BCA & Mandiri)", desc: "Verifikasi otomatis via Midtrans VA", icon: "account_balance", enabled: true },
+        { id: "cash", name: "Tunai / Cash (Kasir)", desc: "Laci kasir otomatis terhubung", icon: "local_atm", enabled: true },
+      ];
+
+      const INITIAL_SESSIONS = [
+        { id: 1, device: "POS Terminal Utama (Kasir)", badge: "Perangkat Ini", meta: "Jakarta Selatan • IP: 182.253.11.90 • Aktif Sekarang", icon: "point_of_sale", current: true },
+        { id: 2, device: "MacBook Pro M2 (Laptop Manajer)", meta: "Jakarta Selatan • IP: 182.253.44.12 • Terakhir aktif 2 jam lalu", icon: "laptop_mac", current: false },
+        { id: 3, device: "iPhone 14 Pro (HP Owner)", meta: "Bandung • IP: 114.125.8.19 • Terakhir aktif kemarin", icon: "smartphone", current: false },
+      ];
+
+      function formatRupiah(num) {
+        return "Rp " + Number(num || 0).toLocaleString("id-ID");
+      }
+
+      // =========================================================================
+      // MAIN APPLICATION COMPONENT
+      // =========================================================================
+
+      function AntrilessApp() {
+        const [activePage, setActivePage] = useState("laporan");
+        const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+        const [globalSearch, setGlobalSearch] = useState("");
+        const [toast, setToast] = useState(null);
+        const [showNotif, setShowNotif] = useState(false);
+
+        // Page 1: Laporan Penjualan state
+        const [selectedDate, setSelectedDate] = useState("Hari Ini: 24 Mei 2024");
+        const [txPage, setTxPage] = useState(1);
+
+        // Page 2: Papan Antrian state
+        const [queueOrders, setQueueOrders] = useState(INITIAL_QUEUE_ORDERS);
+        const [queueStatusFilter, setQueueStatusFilter] = useState("all");
+        const [queueViewMode, setQueueViewMode] = useState("papan");
+
+        // Page 3: Manajemen Menu state
+        const [menuItems, setMenuItems] = useState(INITIAL_MENU_CATALOG);
+        const [menuCategory, setMenuCategory] = useState("Semua");
+        const [menuSearch, setMenuSearch] = useState("");
+        const [menuViewMode, setMenuViewMode] = useState("grid");
+        const [menuModal, setMenuModal] = useState(null); // null | { mode: 'add'|'edit', item }
+
+        // Page 4: Log Inventaris state
+        const [inventory, setInventory] = useState(INITIAL_INVENTORY);
+        const [mutations, setMutations] = useState(INITIAL_MUTATIONS);
+        const [invSearch, setInvSearch] = useState("");
+        const [invCategory, setInvCategory] = useState("Semua Kategori");
+        const [invStatus, setInvStatus] = useState("Semua Status");
+        const [invSubView, setInvSubView] = useState("list"); // 'list' | 'tambah'
+        const [restockForm, setRestockForm] = useState({
+          sku: "SKU-001",
+          qty: 50,
+          invoice: "INV/2023/10/9982",
+          supplier: "PT Indofood",
+          date: "24 Oktober 2023, 14:32 WIB",
+          totalPrice: 5250000,
+          note: "",
+        });
+
+        // Page 5: Pengaturan Akun state
+        const [settingsTab, setSettingsTab] = useState("profil"); // 'profil' | 'staf' | 'pembayaran' | 'keamanan'
+        const [outletForm, setOutletForm] = useState({
+          name: "Antriless Café & Warmindo",
+          phone: "+62 812-3456-7890",
+          address: "Jl. Senopati Raya No. 45, Kebayoran Baru, Jakarta Selatan, DKI Jakarta 12190",
+          email: "senopati@antriless.id",
+          category: "Modern Warmindo & Coffee Shop",
+        });
+        const [staffList, setStaffList] = useState(INITIAL_STAFF);
+        const [staffModal, setStaffModal] = useState(null); // null | { mode: 'add'|'edit', staff }
+        const [paymentMethods, setPaymentMethods] = useState(INITIAL_PAYMENT_METHODS);
+        const [autoPrintReceipt, setAutoPrintReceipt] = useState(true);
+        const [showApiKey, setShowApiKey] = useState(false);
+        const [twoFactorEnabled, setTwoFactorEnabled] = useState(true);
+        const [sessions, setSessions] = useState(INITIAL_SESSIONS);
+
+        const saveStaffModal = (e) => {
+          e.preventDefault();
+          if (!staffModal) return;
+          const { mode, staff } = staffModal;
+          if (!staff.name.trim()) return;
+          const initials = staff.name
+            .trim()
+            .split(/\s+/)
+            .slice(0, 2)
+            .map((w) => w[0].toUpperCase())
+            .join("");
+          const pinCode = (staff.pinRaw || "1234").slice(-4).padStart(4, "0");
+          if (mode === "add") {
+            const newStaff = {
+              id: Date.now(),
+              initials,
+              name: staff.name.trim(),
+              pin: `•••• ${pinCode}`,
+              role: staff.role,
+              contact: staff.contact.trim() || "+62 812-0000-0000",
+              status: staff.status,
+            };
+            setStaffList((prev) => [newStaff, ...prev]);
+            triggerToast(`Staf baru ${newStaff.name} berhasil ditambahkan.`);
+          } else {
+            setStaffList((prev) =>
+              prev.map((s) =>
+                s.id === staff.id
+                  ? {
+                    ...s,
+                    initials,
+                    name: staff.name.trim(),
+                    pin: staff.pinRaw ? `•••• ${pinCode}` : s.pin,
+                    role: staff.role,
+                    contact: staff.contact.trim(),
+                    status: staff.status,
+                  }
+                  : s
+              )
+            );
+            triggerToast(`Data staf ${staff.name} berhasil diperbarui.`);
+          }
+          setStaffModal(null);
+        };
+
+        const triggerToast = (message) => {
+          setToast(message);
+          setTimeout(() => setToast(null), 3000);
+        };
+
+        const navItems = [
+          { id: "laporan", label: "Laporan Penjualan", icon: "bar_chart" },
+          { id: "antrian", label: "Papan Antrian", icon: "receipt_long" },
+          { id: "menu", label: "Manajemen Menu", icon: "restaurant_menu" },
+          { id: "inventaris", label: "Log Inventaris", icon: "inventory_2" },
+          { id: "pengaturan", label: "Pengaturan Akun", icon: "settings" },
+        ];
+
+        const navigateTo = (pageId) => {
+          setActivePage(pageId);
+          if (pageId === "inventaris") setInvSubView("list");
+          setMobileSidebarOpen(false);
+        };
+
+        // Queue handlers
+        const advanceQueueOrder = (orderId) => {
+          setQueueOrders((prev) =>
+            prev
+              .map((o) => {
+                if (o.id !== orderId) return o;
+                if (o.stage === "baru") {
+                  triggerToast(`Pesanan ${o.id} (${o.table}) dikirim ke dapur.`);
+                  return { ...o, stage: "dimasak", ctaLabel: "Tandai Siap Saji", ctaVariant: "primary" };
+                }
+                if (o.stage === "dimasak") {
+                  triggerToast(`Pesanan ${o.id} (${o.table}) siap disajikan!`);
+                  return {
+                    ...o,
+                    stage: "siap",
+                    paymentStatus: "Siap Antar",
+                    ctaLabel: "Pesanan Diantar / Selesai",
+                    runner: "Pramusaji: Andi Pratama",
+                    runnerSub: "Dipanggil ke meja pengambilan",
+                  };
+                }
+                return null;
+              })
+              .filter(Boolean)
+          );
+          if (queueOrders.find((o) => o.id === orderId)?.stage === "siap") {
+            triggerToast(`Pesanan ${orderId} telah selesai diantar.`);
+          }
+        };
+
+        // Menu handlers
+        const filteredMenu = useMemo(() => {
+          return menuItems.filter((item) => {
+            const matchCat = menuCategory === "Semua" || item.category === menuCategory;
+            const q = (menuSearch || globalSearch).toLowerCase();
+            const matchQuery = !q || item.name.toLowerCase().includes(q) || item.category.toLowerCase().includes(q);
+            return matchCat && matchQuery;
+          });
+        }, [menuItems, menuCategory, menuSearch, globalSearch]);
+
+        const toggleMenuStock = (id) => {
+          setMenuItems((prev) =>
+            prev.map((m) => {
+              if (m.id !== id) return m;
+              const nextAvail = !m.available;
+              triggerToast(`${m.name} ditandai ${nextAvail ? "Tersedia" : "Habis"}.`);
+              return { ...m, available: nextAvail };
+            })
+          );
+        };
+
+        const deleteMenuItem = (id) => {
+          const target = menuItems.find((m) => m.id === id);
+          setMenuItems((prev) => prev.filter((m) => m.id !== id));
+          if (target) triggerToast(`${target.name} dihapus dari daftar menu.`);
+        };
+
+        const saveMenuModal = (e) => {
+          e.preventDefault();
+          if (!menuModal) return;
+          const { mode, item } = menuModal;
+          if (!item.name.trim()) return;
+          if (mode === "add") {
+            const newItem = {
+              ...item,
+              id: Date.now(),
+              image: item.image || "https://lh3.googleusercontent.com/aida/ALJJyrACoB_f5Qzc81KJQ9-7sd6hLgTWuoGNTjujAO9PDfscp6fJbbeTPG5pU1W7Q50vHErXdCnWMAq-Lqive2QVlDcSPpYPOsNoqRvSx5sMO4yJg6VwnruY9Ib1zNJGzyLyrUsxdomD4mz-7d9u6bYtmbp6ST8QkPMm0ulVqqg0kVz8nWTFXmD8mstOK8wsQGzgUcIfQ66rFIXoZV7M4pFGSQ81G6jX3GiFw4Mr4gDnrb_oWwo46uwgzmQQc4kvYr3wuT4",
+            };
+            setMenuItems((prev) => [newItem, ...prev]);
+            triggerToast(`${newItem.name} berhasil ditambahkan.`);
+          } else {
+            setMenuItems((prev) => prev.map((m) => (m.id === item.id ? item : m)));
+            triggerToast(`${item.name} berhasil diperbarui.`);
+          }
+          setMenuModal(null);
+        };
+
+        // Inventory handlers
+        const filteredInventory = useMemo(() => {
+          return inventory.filter((row) => {
+            const q = (invSearch || globalSearch).toLowerCase();
+            const matchQ = !q || row.name.toLowerCase().includes(q) || row.sku.toLowerCase().includes(q);
+            const matchCat = invCategory === "Semua Kategori" || row.category === invCategory;
+            const matchStatus =
+              invStatus === "Semua Status" ||
+              (invStatus === "Aman" && row.status === "Aman") ||
+              (invStatus === "Kritis" && row.status.includes("Kritis")) ||
+              (invStatus === "Habis" && row.status === "Habis");
+            return matchQ && matchCat && matchStatus;
+          });
+        }, [inventory, invSearch, invCategory, invStatus, globalSearch]);
+
+        const selectedRestockSku = inventory.find((i) => i.sku === restockForm.sku) || inventory[0];
+
+        const handleRestockSubmit = (e) => {
+          e.preventDefault();
+          const addQty = Number(restockForm.qty) || 0;
+          if (addQty <= 0) return;
+          setInventory((prev) =>
+            prev.map((row) => {
+              if (row.sku !== restockForm.sku) return row;
+              const nextStock = Number(row.stock) + addQty;
+              const nextStatus = nextStock <= 0 ? "Habis" : nextStock <= row.minStock ? "Kritis / Menipis" : "Aman";
+              return { ...row, stock: nextStock, status: nextStatus };
+            })
+          );
+          setMutations((prev) => [
+            {
+              time: "Baru saja",
+              item: `${selectedRestockSku.sku} - ${selectedRestockSku.name}`,
+              type: "Masuk",
+              qty: `+${addQty} ${selectedRestockSku.unit}`,
+              staff: "Budi (Gudang)",
+            },
+            ...prev,
+          ]);
+          triggerToast(`Stok ${selectedRestockSku.name} bertambah +${addQty} ${selectedRestockSku.unit}.`);
+          setInvSubView("list");
+        };
+
+        return (
+          <div className="min-h-screen flex bg-light-background text-light-on-background">
+            {/* Mobile backdrop */}
+            {mobileSidebarOpen && (
+              <div
+                className="fixed inset-0 bg-light-on-surface/40 z-30 lg:hidden"
+                onClick={() => setMobileSidebarOpen(false)}
+              />
+            )}
+
+            {/* LEFT SIDEBAR */}
+            <aside
+              className={`fixed lg:static inset-y-0 left-0 z-40 w-60 min-h-screen bg-sidebar-bg border-r border-light-outline-variant flex flex-col shrink-0 transition-transform duration-surface-enter ease-surface-enter ${mobileSidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
+                }`}
+            >
+              <div className="h-16 px-5 flex items-center gap-2.5 border-b border-light-outline-variant/60">
+                <div className="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+                  <span className="material-symbols-outlined text-title-lg" aria-hidden="true">storefront</span>
+                </div>
+                <span data-design-text-token="title-lg" className="font-headline text-title-lg text-light-primary tracking-tight">
+                  ANTRILESS
+                </span>
+              </div>
+
+              <nav className="flex-1 px-3 py-5 flex flex-col gap-1.5" aria-label="Menu Utama">
+                {navItems.map((item) => {
+                  const isActive = activePage === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => navigateTo(item.id)}
+                      className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded text-left transition-colors duration-state-change ease-state-change ${isActive
+                          ? "bg-light-primary text-light-on-primary"
+                          : "text-light-on-surface-variant hover:bg-light-primary-container/60 hover:text-light-on-surface"
+                        }`}
+                    >
+                      <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
+                        {item.icon}
+                      </span>
+                      <span data-design-text-token="label-lg" className="font-label text-label-lg">
+                        {item.label}
+                      </span>
+                    </button>
+                  );
+                })}
+              </nav>
+            </aside>
+
+            {/* MAIN WORKSPACE */}
+            <div className="flex-1 min-w-0 flex flex-col min-h-screen">
+              {/* TOP NAVBAR */}
+              <header className="sticky top-0 z-20 h-16 bg-light-surface-container-lowest/95 border-b border-light-outline-variant px-4 lg:px-8 flex items-center justify-between gap-4">
+                <div className="flex items-center gap-3 flex-1 max-w-md">
+                  <button
+                    type="button"
+                    aria-label="Buka menu navigasi"
+                    onClick={() => setMobileSidebarOpen(true)}
+                    className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface hover:bg-light-surface-container-low"
+                  >
+                    <span className="material-symbols-outlined" aria-hidden="true">menu</span>
+                  </button>
+                  <div className="relative flex-1">
+                    <span className="material-symbols-outlined text-light-outline text-title-md absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">
+                      search
+                    </span>
+                    <input
+                      type="text"
+                      value={globalSearch}
+                      onChange={(e) => setGlobalSearch(e.target.value)}
+                      placeholder="Cari menu, laporan, atau inventaris..."
+                      className="w-full pl-9 pr-4 py-2 rounded bg-light-surface-container-low border border-transparent focus:border-light-primary focus:bg-light-surface-container-lowest focus:ring-0 text-body-md text-light-on-surface placeholder:text-light-outline"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3 relative">
+                  <button
+                    type="button"
+                    aria-label="Notifikasi"
+                    onClick={() => setShowNotif((v) => !v)}
+                    className="relative inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low transition-colors duration-state-change"
+                  >
+                    <span className="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+                    <span className="w-2 h-2 rounded-full bg-light-error absolute top-2 right-2" />
+                  </button>
+
+                  {showNotif && (
+                    <div className="absolute right-0 top-12 w-72 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3 z-50">
+                      <div className="flex items-center justify-between pb-2 border-b border-light-outline-variant">
+                        <span data-design-text-token="label-md" className="text-label-md text-light-on-surface">Notifikasi Outlet</span>
+                        <button type="button" onClick={() => setShowNotif(false)} className="text-body-sm text-light-primary">
+                          Tutup
+                        </button>
+                      </div>
+                      <div className="divide-y divide-light-outline-variant mt-1">
+                        <div className="py-2 text-body-sm">
+                          <p className="font-semibold text-light-error">Stok Habis: Es Batu Kristal</p>
+                          <p className="text-light-outline">SKU-003 tersisa 0 Kantong</p>
+                        </div>
+                        <div className="py-2 text-body-sm">
+                          <p className="font-semibold text-light-primary">Antrian Baru #A-16</p>
+                          <p className="text-light-outline">Meja 05 • Menunggu konfirmasi dapur</p>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  <button
+                    type="button"
+                    aria-label="Profil Pengguna"
+                    onClick={() => navigateTo("pengaturan")}
+                    className="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center hover:opacity-95 transition-opacity"
+                  >
+                    <span className="material-symbols-outlined text-title-lg" aria-hidden="true">account_circle</span>
+                  </button>
+                </div>
+              </header>
+
+              {/* PAGE CONTENT */}
+              <main className="flex-1 p-4 lg:p-8 max-w-7xl w-full mx-auto">
+                {/* ========================================================= */}
+                {/* PAGE 1: LAPORAN PENJUALAN                                 */}
+                {/* ========================================================= */}
+                {activePage === "laporan" && (
+                  <div className="flex flex-col gap-6">
+                    {/* Breadcrumb & Header */}
+                    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                      <div>
+                        <p data-design-text-token="label-sm" className="text-label-sm uppercase tracking-wider text-light-on-surface-variant mb-1">
+                          DASHBOARD UTAMA / <span className="text-light-primary">LAPORAN PENJUALAN</span>
+                        </p>
+                        <h1 data-design-text-token="headline-lg" className="font-headline text-headline-lg text-light-on-surface">
+                          Laporan Penjualan
+                        </h1>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-3">
+                        <div className="relative">
+                          <span className="material-symbols-outlined text-light-on-surface-variant text-title-md absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">
+                            calendar_today
+                          </span>
+                          <select
+                            value={selectedDate}
+                            onChange={(e) => {
+                              setSelectedDate(e.target.value);
+                              triggerToast(`Menampilkan laporan: ${e.target.value}`);
+                            }}
+                            className="pl-9 pr-8 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-label-lg text-light-on-surface focus:border-light-primary focus:ring-0"
+                          >
+                            <option>Hari Ini: 24 Mei 2024</option>
+                            <option>Kemarin: 23 Mei 2024</option>
+                            <option>7 Hari Terakhir</option>
+                          </select>
+                        </div>
+                        <button
+                          data-component-id="button-with-icon"
+                          data-component-type="button"
+                          data-component-variant="with-icon"
+                          type="button"
+                          onClick={() => triggerToast("Laporan penjualan berhasil diekspor ke CSV.")}
+                          className="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change"
+                        >
+                          <span className="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                          <span data-design-text-token="label-lg">Export Laporan</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* 4 Metric Cards */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch">
+                      {/* Card 1 */}
+                      <article
+                        data-component-id="card-elevated"
+                        data-component-type="card"
+                        data-component-variant="elevated"
+                        className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col justify-between gap-3 h-full"
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <p data-design-text-token="label-sm" className="text-label-sm uppercase text-light-outline">
+                            TOTAL PENDAPATAN
+                          </p>
+                          <span className="w-8 h-8 rounded bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
+                            <span className="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>
+                          </span>
+                        </div>
+                        <div>
+                          <p data-design-text-token="headline-md" className="font-headline text-headline-md text-light-on-surface tabular-nums">
+                            Rp 4.250.000
+                          </p>
+                          <span data-design-text-token="label-md" className="inline-flex items-center gap-1 mt-2 px-2 py-0.5 rounded-sm bg-success-bg text-success-text text-label-md">
+                            <span className="material-symbols-outlined text-body-sm" aria-hidden="true">trending_up</span>
+                            +15% dari kemarin
+                          </span>
+                        </div>
+                      </article>
+
+                      {/* Card 2 */}
+                      <article
+                        data-component-id="card-elevated"
+                        data-component-type="card"
+                        data-component-variant="elevated"
+                        className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col justify-between gap-3 h-full"
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <p data-design-text-token="label-sm" className="text-label-sm uppercase text-light-outline">
+                            TOTAL PESANAN SELESAI
+                          </p>
+                          <span className="w-8 h-8 rounded bg-danger-bg text-danger-text flex items-center justify-center shrink-0">
+                            <span className="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+                          </span>
+                        </div>
+                        <div>
+                          <p data-design-text-token="headline-md" className="font-headline text-headline-md text-light-on-surface tabular-nums">
+                            112 Pesanan
+                          </p>
+                          <span data-design-text-token="body-sm" className="inline-flex items-center gap-1 mt-2 text-body-sm text-light-outline">
+                            <span className="material-symbols-outlined text-body-sm" aria-hidden="true">check_circle</span>
+                            100% terselesaikan
+                          </span>
+                        </div>
+                      </article>
+
+                      {/* Card 3 */}
+                      <article
+                        data-component-id="card-elevated"
+                        data-component-type="card"
+                        data-component-variant="elevated"
+                        className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col justify-between gap-3 h-full"
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <p data-design-text-token="label-sm" className="text-label-sm uppercase text-light-outline">
+                            RATA-RATA TRANSAKSI
+                          </p>
+                          <span className="w-8 h-8 rounded bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
+                            <span className="material-symbols-outlined text-title-md" aria-hidden="true">analytics</span>
+                          </span>
+                        </div>
+                        <div>
+                          <p data-design-text-token="headline-md" className="font-headline text-headline-md text-light-on-surface tabular-nums">
+                            Rp 37.940
+                          </p>
+                          <span data-design-text-token="label-md" className="inline-flex items-center gap-1 mt-2 px-2 py-0.5 rounded-sm bg-success-bg text-success-text text-label-md">
+                            <span className="material-symbols-outlined text-body-sm" aria-hidden="true">trending_up</span>
+                            +4.2% minggu ini
+                          </span>
+                        </div>
+                      </article>
+
+                      {/* Card 4 */}
+                      <article
+                        data-component-id="card-elevated"
+                        data-component-type="card"
+                        data-component-variant="elevated"
+                        className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col justify-between gap-3 h-full"
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <p data-design-text-token="label-sm" className="text-label-sm uppercase text-light-outline">
+                            OKUPANSI MEJA
+                          </p>
+                          <span className="w-8 h-8 rounded bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
+                            <span className="material-symbols-outlined text-title-md" aria-hidden="true">table_restaurant</span>
+                          </span>
+                        </div>
+                        <div>
+                          <p data-design-text-token="headline-md" className="font-headline text-headline-md text-light-on-surface tabular-nums">
+                            8 / 10 Meja <span className="text-title-md text-light-primary">(80%)</span>
+                          </p>
+                          <div className="w-full h-2 rounded-full bg-light-surface-container-high mt-3 overflow-hidden">
+                            <div className="h-full bg-light-primary rounded-full" style={{ width: "80%" }} />
+                          </div>
+                        </div>
+                      </article>
+                    </div>
+
+                    {/* Chart Section */}
+                    <section className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                        <div>
+                          <h2 data-design-text-token="title-lg" className="font-headline text-title-lg text-light-on-surface">
+                            Grafik Penjualan Jam Puncak
+                          </h2>
+                          <p data-design-text-token="body-sm" className="text-body-sm text-light-outline">
+                            Analisis volume transaksi per jam dari pukul 12:00 hingga 20:00 WIB
+                          </p>
+                        </div>
+                        <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant text-label-md text-light-on-surface self-start">
+                          <span className="w-2.5 h-2.5 rounded-full bg-light-primary" />
+                          Pendapatan Per Jam (Ribu IDR)
+                        </span>
+                      </div>
+
+                      {/* SVG Line Chart */}
+                      <div className="w-full">
+                        <svg viewBox="0 0 800 220" className="w-full h-52 overflow-visible" role="img" aria-label="Grafik Penjualan Jam Puncak 12:00 hingga 20:00">
+                          {/* Grid lines */}
+                          {[40, 85, 130, 175].map((y) => (
+                            <line key={y} x1="20" y1={y} x2="780" y2={y} stroke="#E1E3E4" strokeWidth="1" />
+                          ))}
+                          {/* Area under curve */}
+                          <path
+                            d="M 40 140 L 132 110 L 225 125 L 317 134 L 410 100 L 502 68 L 595 28 L 687 52 L 760 90 L 760 175 L 40 175 Z"
+                            fill="#D8EFE5"
+                            fillOpacity="0.45"
+                          />
+                          {/* Line */}
+                          <path
+                            d="M 40 140 L 132 110 L 225 125 L 317 134 L 410 100 L 502 68 L 595 28 L 687 52 L 760 90"
+                            fill="none"
+                            stroke="#0F5B46"
+                            strokeWidth="3"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                          {/* Points */}
+                          {[
+                            { x: 40, y: 140, label: "280k" },
+                            { x: 132, y: 110, label: "420k" },
+                            { x: 225, y: 125, label: "350k" },
+                            { x: 317, y: 134, label: "310k" },
+                            { x: 410, y: 100, label: "460k" },
+                            { x: 502, y: 68, label: "640k" },
+                            { x: 595, y: 28, label: "920k", peak: true },
+                            { x: 687, y: 52, label: "780k" },
+                            { x: 760, y: 90, label: "540k" },
+                          ].map((pt, idx) => (
+                            <g key={idx}>
+                              <circle
+                                cx={pt.x}
+                                cy={pt.y}
+                                r={pt.peak ? 6 : 4}
+                                fill={pt.peak ? "#0F5B46" : "#FFFFFF"}
+                                stroke="#0F5B46"
+                                strokeWidth="2.5"
+                              />
+                              {pt.peak && (
+                                <text x={pt.x} y={pt.y - 12} textAnchor="middle" fill="#0F5B46" fontSize="11" fontWeight="700">
+                                  Rp {pt.label}
+                                </text>
+                              )}
+                            </g>
+                          ))}
+                        </svg>
+                        <div className="grid grid-cols-9 text-center mt-2 pt-2 border-t border-light-outline-variant">
+                          {PEAK_HOUR_DATA.map((d) => (
+                            <span
+                              key={d.hour}
+                              className={`text-body-sm tabular-nums ${d.isPeak ? "font-bold text-light-on-surface" : "text-light-outline"
+                                }`}
+                            >
+                              {d.hour}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </section>
+
+                    {/* Bottom Split: Menu Terlaris + Riwayat Transaksi Terbaru */}
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                      {/* Bottom Left - Menu Terlaris */}
+                      <section className="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col justify-between">
+                        <div>
+                          <div className="flex items-center justify-between mb-4">
+                            <h2 data-design-text-token="title-lg" className="font-headline text-title-lg text-light-on-surface">
+                              Menu Terlaris
+                            </h2>
+                            <span className="px-2.5 py-1 rounded bg-light-surface-container-low text-label-md text-light-on-surface-variant">
+                              Hari Ini
+                            </span>
+                          </div>
+                          <div className="flex flex-col gap-4">
+                            {TOP_MENU_ITEMS.map((item) => (
+                              <div key={item.id} className="flex flex-col gap-1.5">
+                                <div className="flex items-center justify-between gap-3">
+                                  <div className="flex items-center gap-3 min-w-0">
+                                    <img
+                                      src={item.image}
+                                      alt={item.name}
+                                      className="w-11 h-11 rounded object-cover shrink-0 border border-light-outline-variant"
+                                    />
+                                    <div className="min-w-0">
+                                      <p data-design-text-token="title-md" className="text-title-md text-light-on-surface truncate">
+                                        {item.name}
+                                      </p>
+                                      <p data-design-text-token="body-sm" className="text-body-sm text-light-outline">
+                                        {item.category}
+                                      </p>
+                                    </div>
+                                  </div>
+                                  <div className="text-right shrink-0">
+                                    <p data-design-text-token="label-lg" className="text-label-lg text-light-primary tabular-nums">
+                                      {item.portions}
+                                    </p>
+                                    <p data-design-text-token="body-sm" className="text-body-sm text-light-outline tabular-nums">
+                                      {item.revenue}
+                                    </p>
+                                  </div>
+                                </div>
+                                <div className="w-full h-1.5 rounded-full bg-light-surface-container-low overflow-hidden">
+                                  <div className="h-full bg-light-primary rounded-full" style={{ width: `${item.progress}%` }} />
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                        <div className="pt-4 mt-5 border-t border-light-outline-variant flex items-center justify-between">
+                          <span data-design-text-token="body-sm" className="text-body-sm text-light-outline">
+                            Menampilkan 4 menu teratas
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => navigateTo("menu")}
+                            className="text-label-md text-light-primary hover:underline inline-flex items-center gap-1"
+                          >
+                            Lihat Semua Menu →
+                          </button>
+                        </div>
+                      </section>
+
+                      {/* Bottom Right - Riwayat Transaksi Terbaru */}
+                      <section className="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col justify-between">
+                        <div>
+                          <div className="flex items-center justify-between mb-4">
+                            <h2 data-design-text-token="title-lg" className="font-headline text-title-lg text-light-on-surface">
+                              Riwayat Transaksi Terbaru
+                            </h2>
+                            <button
+                              type="button"
+                              onClick={() => triggerToast("Menampilkan semua 112 transaksi hari ini.")}
+                              className="text-label-md text-light-primary hover:underline"
+                            >
+                              Semua Transaksi
+                            </button>
+                          </div>
+
+                          <div className="overflow-x-auto">
+                            <table className="w-full text-left border-collapse">
+                              <thead className="border-b border-light-outline-variant">
+                                <tr>
+                                  <th className="py-2.5 pr-3 text-label-sm uppercase text-light-outline">ID PESANAN</th>
+                                  <th className="py-2.5 px-3 text-label-sm uppercase text-light-outline">MEJA</th>
+                                  <th className="py-2.5 px-3 text-label-sm uppercase text-light-outline">WAKTU</th>
+                                  <th className="py-2.5 px-3 text-label-sm uppercase text-light-outline">ITEM</th>
+                                  <th className="py-2.5 px-3 text-label-sm uppercase text-light-outline text-right">TOTAL</th>
+                                  <th className="py-2.5 pl-3 text-label-sm uppercase text-light-outline text-right">STATUS</th>
+                                </tr>
+                              </thead>
+                              <tbody className="divide-y divide-light-outline-variant">
+                                {RECENT_TRANSACTIONS.map((tx) => (
+                                  <tr key={tx.id} className="hover:bg-light-surface-container-low transition-colors">
+                                    <td className="py-3 pr-3 font-mono text-mono-md text-light-primary whitespace-nowrap">{tx.id}</td>
+                                    <td className="py-3 px-3 text-body-md text-light-on-surface whitespace-nowrap">{tx.table}</td>
+                                    <td className="py-3 px-3 text-body-sm text-light-outline tabular-nums whitespace-nowrap">{tx.time}</td>
+                                    <td className="py-3 px-3 text-body-md text-light-on-surface">{tx.items}</td>
+                                    <td className="py-3 px-3 text-label-lg text-light-on-surface tabular-nums text-right whitespace-nowrap">{tx.total}</td>
+                                    <td className="py-3 pl-3 text-right whitespace-nowrap">
+                                      <span
+                                        data-component-id="badge-success"
+                                        data-component-type="badge"
+                                        data-component-variant="success"
+                                        className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-bg text-success-text text-label-sm"
+                                      >
+                                        {tx.status}
+                                      </span>
+                                    </td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+
+                        <div className="pt-4 mt-4 border-t border-light-outline-variant flex items-center justify-between">
+                          <span data-design-text-token="body-sm" className="text-body-sm text-light-outline">
+                            Menampilkan 5 dari 112 transaksi hari ini
+                          </span>
+                          <div className="flex items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => setTxPage((p) => Math.max(1, p - 1))}
+                              className="w-7 h-7 rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-on-surface-variant"
+                              aria-label="Halaman sebelumnya"
+                            >
+                              ‹
+                            </button>
+                            <span className="text-label-md text-light-on-surface tabular-nums">{txPage} / 23</span>
+                            <button
+                              type="button"
+                              onClick={() => setTxPage((p) => Math.min(23, p + 1))}
+                              className="w-7 h-7 rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-on-surface-variant"
+                              aria-label="Halaman berikutnya"
+                            >
+                              ›
+                            </button>
+                          </div>
+                        </div>
+                      </section>
+                    </div>
+                  </div>
+                )}
+
+                {/* ========================================================= */}
+                {/* PAGE 2: PAPAN ANTRIAN PESANAN                             */}
+                {/* ========================================================= */}
+                {activePage === "antrian" && (() => {
+                  const baruList = queueOrders.filter((o) => o.stage === "baru");
+                  const dimasakList = queueOrders.filter((o) => o.stage === "dimasak");
+                  const siapList = queueOrders.filter((o) => o.stage === "siap");
+                  return (
+                    <div className="flex flex-col gap-6">
+                      {/* Header */}
+                      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div>
+                          <div className="flex items-center gap-2 mb-1">
+                            <p className="text-label-sm uppercase tracking-wider text-light-outline">
+                              DASHBOARD UTAMA / <span className="text-light-primary">PAPAN ANTRIAN</span>
+                            </p>
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-bg text-success-text text-label-sm">
+                              <span className="w-1.5 h-1.5 rounded-full bg-light-primary" />
+                              LIVE KITCHEN POS
+                            </span>
+                          </div>
+                          <h1 className="font-headline text-headline-lg text-light-on-surface">
+                            Papan Antrian Pesanan
+                          </h1>
+                          <p className="text-body-md text-light-outline mt-0.5">
+                            Pantau dan kelola alur status antrian pesanan meja serta dapur secara real-time dengan sinkronisasi otomatis.
+                          </p>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2.5">
+                          <button
+                            type="button"
+                            onClick={() => triggerToast("Panggilan pelayan dikirim ke area dapur & meja.")}
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-label-lg text-light-on-surface hover:bg-light-surface-container"
+                          >
+                            <span className="material-symbols-outlined text-title-md text-light-error" aria-hidden="true">campaign</span>
+                            Panggil Pelayan / Meja
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => triggerToast("Antrian dapur telah disinkronkan.")}
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary text-label-lg hover:opacity-95"
+                          >
+                            <span className="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+                            Refresh Antrian
+                          </button>
+                        </div>
+                      </div>
+
+                      {/* 5 KPI Summary Cards */}
+                      <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
+                        <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4">
+                          <p className="text-label-sm text-light-outline">Total Antrian Aktif</p>
+                          <p className="font-headline text-headline-md text-light-on-surface tabular-nums mt-1">
+                            {queueOrders.length} <span className="text-body-sm font-normal text-light-outline">Pesanan Masuk</span>
+                          </p>
+                          <div className="w-full h-1 bg-light-primary rounded-full mt-3" />
+                        </div>
+                        <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4">
+                          <p className="text-label-sm text-light-outline">Menunggu Kasir</p>
+                          <p className="font-headline text-headline-md text-light-error tabular-nums mt-1">
+                            {baruList.length} <span className="text-body-sm font-normal text-light-outline">Perlu Aksi</span>
+                          </p>
+                          <div className="w-full h-1 bg-light-error/30 rounded-full mt-3 overflow-hidden">
+                            <div className="h-full bg-light-error" style={{ width: "45%" }} />
+                          </div>
+                        </div>
+                        <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4">
+                          <p className="text-label-sm text-light-outline">Dapur (Dimasak)</p>
+                          <p className="font-headline text-headline-md text-light-primary tabular-nums mt-1">
+                            {dimasakList.length} <span className="text-body-sm font-normal text-light-outline">Proses Masak</span>
+                          </p>
+                          <div className="w-full h-1 bg-light-primary/20 rounded-full mt-3 overflow-hidden">
+                            <div className="h-full bg-light-primary" style={{ width: "65%" }} />
+                          </div>
+                        </div>
+                        <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4">
+                          <p className="text-label-sm text-light-outline">Siap Disajikan</p>
+                          <p className="font-headline text-headline-md text-light-on-surface tabular-nums mt-1">
+                            {siapList.length} <span className="text-body-sm font-normal text-light-outline">Tersedia di Pick-up</span>
+                          </p>
+                          <div className="w-full h-1 bg-light-primary/20 rounded-full mt-3 overflow-hidden">
+                            <div className="h-full bg-light-primary" style={{ width: "25%" }} />
+                          </div>
+                        </div>
+                        <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 col-span-2 lg:col-span-1">
+                          <p className="text-label-sm text-light-outline">Rata-rata Waktu</p>
+                          <p className="font-headline text-headline-md text-light-on-surface tabular-nums mt-1">
+                            ~14 <span className="text-body-sm font-normal text-light-outline">Menit/Pesanan</span>
+                          </p>
+                          <p className="text-body-sm text-light-primary mt-1">2.4m lebih cepat dari target</p>
+                        </div>
+                      </div>
+
+                      {/* Filter Bar */}
+                      <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                        <div className="flex flex-wrap items-center gap-2">
+                          {[
+                            { id: "all", label: `Semua Status (${queueOrders.length})` },
+                            { id: "baru", label: `Menunggu Kasir (${baruList.length})` },
+                            { id: "dimasak", label: `Dapur (Dimasak) (${dimasakList.length})` },
+                            { id: "siap", label: `Siap Saji (${siapList.length})` },
+                          ].map((tab) => (
+                            <button
+                              key={tab.id}
+                              type="button"
+                              onClick={() => setQueueStatusFilter(tab.id)}
+                              className={`px-3 py-1.5 rounded text-label-md transition-colors ${queueStatusFilter === tab.id
+                                  ? "bg-light-primary text-light-on-primary"
+                                  : "text-light-on-surface-variant hover:bg-light-surface-container-low"
+                                }`}
+                            >
+                              {tab.label}
+                            </button>
+                          ))}
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setQueueViewMode("papan")}
+                            className={`px-3 py-1.5 rounded text-label-md border ${queueViewMode === "papan"
+                                ? "bg-light-surface-variant border-light-primary text-light-primary"
+                                : "border-light-outline-variant text-light-on-surface-variant"
+                              }`}
+                          >
+                            Papan
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setQueueViewMode("daftar")}
+                            className={`px-3 py-1.5 rounded text-label-md border ${queueViewMode === "daftar"
+                                ? "bg-light-surface-variant border-light-primary text-light-primary"
+                                : "border-light-outline-variant text-light-on-surface-variant"
+                              }`}
+                          >
+                            Daftar
+                          </button>
+                        </div>
+                      </div>
+
+                      {/* Kanban Board */}
+                      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+                        {/* Column 1: Antrian Baru */}
+                        {(queueStatusFilter === "all" || queueStatusFilter === "baru") && (
+                          <div className="flex flex-col gap-3">
+                            <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-4 py-2.5 flex items-center justify-between">
+                              <div className="flex items-center gap-2">
+                                <span className="w-2.5 h-2.5 rounded-full bg-light-error" />
+                                <h2 className="font-headline text-title-md text-light-on-surface">Antrian Baru</h2>
+                              </div>
+                              <span className="px-2 py-0.5 rounded bg-danger-bg text-danger-text text-label-sm">
+                                {baruList.length} Pesanan
+                              </span>
+                            </div>
+                            {baruList.map((order) => (
+                              <article key={order.id} className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-3">
+                                <div className="flex items-center justify-between">
+                                  <div className="flex items-center gap-2">
+                                    <span className="font-headline text-title-lg text-light-on-surface">{order.id}</span>
+                                    <span className="px-2 py-0.5 rounded bg-light-surface-container-low text-label-sm text-light-on-surface-variant">
+                                      {order.table}
+                                    </span>
+                                  </div>
+                                  <span className={`px-2 py-0.5 rounded text-label-sm ${order.paymentStatus.includes("QRIS") ? "bg-success-bg text-success-text" : "bg-danger-bg text-danger-text"}`}>
+                                    {order.paymentStatus}
+                                  </span>
+                                </div>
+                                <div className="bg-light-surface-container-low rounded p-3 flex flex-col gap-1.5">
+                                  {order.items.map((it, idx) => (
+                                    <div key={idx} className="flex items-center justify-between text-body-md">
+                                      <span className="font-medium text-light-on-surface">{it.name}</span>
+                                      <span className="text-body-sm text-light-outline">{it.station}</span>
+                                    </div>
+                                  ))}
+                                  {order.note && <p className="text-body-sm italic text-light-outline mt-1">{order.note}</p>}
+                                </div>
+                                <button
+                                  type="button"
+                                  onClick={() => advanceQueueOrder(order.id)}
+                                  className={`w-full py-2 rounded font-label text-label-lg ${order.ctaVariant === "destructive"
+                                      ? "bg-light-error text-light-on-error hover:opacity-95"
+                                      : "bg-light-primary text-light-on-primary hover:opacity-95"
+                                    }`}
+                                >
+                                  {order.ctaLabel}
+                                </button>
+                              </article>
+                            ))}
+                          </div>
+                        )}
+
+                        {/* Column 2: Sedang Dimasak */}
+                        {(queueStatusFilter === "all" || queueStatusFilter === "dimasak") && (
+                          <div className="flex flex-col gap-3">
+                            <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-4 py-2.5 flex items-center justify-between">
+                              <div className="flex items-center gap-2">
+                                <span className="w-2.5 h-2.5 rounded-full bg-light-primary" />
+                                <h2 className="font-headline text-title-md text-light-on-surface">Sedang Dimasak</h2>
+                              </div>
+                              <span className="px-2 py-0.5 rounded bg-success-bg text-success-text text-label-sm">
+                                {dimasakList.length} Pesanan
+                              </span>
+                            </div>
+                            {dimasakList.map((order) => (
+                              <article key={order.id} className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-3">
+                                <div className="flex items-center justify-between">
+                                  <div className="flex items-center gap-2">
+                                    <span className="font-headline text-title-lg text-light-on-surface">{order.id}</span>
+                                    <span className="px-2 py-0.5 rounded bg-light-primary-container text-light-primary text-label-sm">
+                                      {order.table}
+                                    </span>
+                                  </div>
+                                  <span className="px-2 py-0.5 rounded bg-success-bg text-success-text text-label-sm">
+                                    {order.paymentStatus}
+                                  </span>
+                                </div>
+                                <div className="bg-light-surface-container-low rounded p-3 flex flex-col gap-1.5">
+                                  {order.items.map((it, idx) => (
+                                    <div key={idx} className="flex flex-col">
+                                      <div className="flex items-center justify-between text-body-md">
+                                        <span className="font-medium text-light-on-surface">{it.name}</span>
+                                        {it.station && <span className="text-body-sm text-light-primary">{it.station}</span>}
+                                      </div>
+                                      {it.note && <span className="text-body-sm text-light-outline">{it.note}</span>}
+                                      {it.urgentNote && <span className="text-body-sm text-light-error font-medium">{it.urgentNote}</span>}
+                                    </div>
+                                  ))}
+                                </div>
+                                <button
+                                  type="button"
+                                  onClick={() => advanceQueueOrder(order.id)}
+                                  className="w-full py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95"
+                                >
+                                  {order.ctaLabel}
+                                </button>
+                              </article>
+                            ))}
+                          </div>
+                        )}
+
+                        {/* Column 3: Siap Disajikan */}
+                        {(queueStatusFilter === "all" || queueStatusFilter === "siap") && (
+                          <div className="flex flex-col gap-3">
+                            <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-4 py-2.5 flex items-center justify-between">
+                              <div className="flex items-center gap-2">
+                                <span className="w-2.5 h-2.5 rounded-full bg-light-primary" />
+                                <h2 className="font-headline text-title-md text-light-on-surface">Siap Disajikan</h2>
+                              </div>
+                              <span className="px-2 py-0.5 rounded bg-success-bg text-success-text text-label-sm">
+                                {siapList.length} Pesanan
+                              </span>
+                            </div>
+                            {siapList.map((order) => (
+                              <article key={order.id} className="bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-4 flex flex-col gap-3">
+                                <div className="flex items-center justify-between">
+                                  <div className="flex items-center gap-2">
+                                    <span className="font-headline text-title-lg text-light-on-surface">{order.id}</span>
+                                    <span className="px-2 py-0.5 rounded bg-light-primary-container text-light-primary text-label-sm">
+                                      {order.table}
+                                    </span>
+                                  </div>
+                                  <span className="px-2 py-0.5 rounded bg-success-bg text-success-text text-label-sm">
+                                    • {order.paymentStatus}
+                                  </span>
+                                </div>
+                                {order.featuredItem ? (
+                                  <div className="flex items-center gap-3 bg-light-surface-container-low rounded p-2.5">
+                                    <img src={order.featuredItem.image} alt={order.featuredItem.title} className="w-12 h-12 rounded object-cover" />
+                                    <div>
+                                      <p className="text-label-lg text-light-on-surface">{order.featuredItem.title}</p>
+                                      <p className="text-body-sm text-light-outline">{order.featuredItem.subtitle}</p>
+                                      <span className="inline-block mt-1 px-2 py-0.5 rounded bg-light-surface-container-lowest text-label-sm text-light-on-surface-variant">
+                                        {order.featuredItem.tag}
+                                      </span>
+                                    </div>
+                                  </div>
+                                ) : (
+                                  <div className="bg-light-surface-container-low rounded p-3">
+                                    {order.items?.map((it, idx) => (
+                                      <p key={idx} className="text-body-md text-light-on-surface">{it.name}</p>
+                                    ))}
+                                  </div>
+                                )}
+                                <div className="flex items-center justify-between text-body-sm bg-light-surface-container-low px-3 py-2 rounded">
+                                  <div>
+                                    <p className="font-semibold text-light-on-surface">{order.runner}</p>
+                                    <p className="text-light-outline">{order.runnerSub}</p>
+                                  </div>
+                                  <span className="material-symbols-outlined text-light-primary" aria-hidden="true">notifications_active</span>
+                                </div>
+                                <button
+                                  type="button"
+                                  onClick={() => advanceQueueOrder(order.id)}
+                                  className="w-full py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95"
+                                >
+                                  {order.ctaLabel}
+                                </button>
+                              </article>
+                            ))}
+
+                            {/* Display Suara Antrian Card */}
+                            <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex items-center justify-between gap-3">
+                              <div className="flex items-center gap-3">
+                                <span className="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+                                  <span className="material-symbols-outlined" aria-hidden="true">volume_up</span>
+                                </span>
+                                <div>
+                                  <p className="text-label-lg text-light-on-surface">Display Suara Antrian</p>
+                                  <p className="text-body-sm text-light-outline">Speaker pemanggilan aktif di area makan</p>
+                                </div>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => triggerToast("Bell antrian berbunyi di speaker area makan.")}
+                                className="px-3 py-2 rounded bg-light-primary-container text-light-primary text-label-md hover:opacity-90 shrink-0"
+                              >
+                                Tes Bell
+                              </button>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })()}
+
+                {/* ========================================================= */}
+                {/* PAGE 3: MANAJEMEN MENU                                    */}
+                {/* ========================================================= */}
+                {activePage === "menu" && (
+                  <div className="flex flex-col gap-6">
+                    {/* Header */}
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div>
+                        <h1 data-design-text-token="headline-lg" className="font-headline text-headline-lg text-light-on-surface">
+                          Manajemen Menu
+                        </h1>
+                        <p data-design-text-token="body-md" className="text-body-md text-light-outline mt-1">
+                          Kelola daftar menu, harga, ketersediaan, dan kategori untuk outlet Anda.
+                        </p>
+                      </div>
+                      <button
+                        data-component-id="button-with-icon"
+                        data-component-type="button"
+                        data-component-variant="with-icon"
+                        type="button"
+                        onClick={() =>
+                          setMenuModal({
+                            mode: "add",
+                            item: {
+                              name: "",
+                              category: "Makanan Berat",
+                              price: 15000,
+                              available: true,
+                              image: "https://lh3.googleusercontent.com/aida/ALJJyrACoB_f5Qzc81KJQ9-7sd6hLgTWuoGNTjujAO9PDfscp6fJbbeTPG5pU1W7Q50vHErXdCnWMAq-Lqive2QVlDcSPpYPOsNoqRvSx5sMO4yJg6VwnruY9Ib1zNJGzyLyrUsxdomD4mz-7d9u6bYtmbp6ST8QkPMm0ulVqqg0kVz8nWTFXmD8mstOK8wsQGzgUcIfQ66rFIXoZV7M4pFGSQ81G6jX3GiFw4Mr4gDnrb_oWwo46uwgzmQQc4kvYr3wuT4",
+                            },
+                          })
+                        }
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95 self-start sm:self-auto"
+                      >
+                        <span className="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                        <span>Tambah Menu Baru</span>
+                      </button>
+                    </div>
+
+                    {/* Filter Bar */}
+                    <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                      <div className="flex flex-wrap items-center gap-2">
+                        {["Semua", "Makanan Berat", "Minuman", "Camilan"].map((cat) => (
+                          <button
+                            key={cat}
+                            type="button"
+                            onClick={() => setMenuCategory(cat)}
+                            className={`px-3.5 py-1.5 rounded text-label-md transition-colors ${menuCategory === cat
+                                ? "bg-light-primary text-light-on-primary"
+                                : "text-light-on-surface-variant hover:bg-light-surface-container-low"
+                              }`}
+                          >
+                            {cat}
+                          </button>
+                        ))}
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        <div className="relative flex-1 md:w-60">
+                          <span className="material-symbols-outlined text-light-outline text-title-md absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">
+                            search
+                          </span>
+                          <input
+                            type="text"
+                            value={menuSearch}
+                            onChange={(e) => setMenuSearch(e.target.value)}
+                            placeholder="Cari nama menu..."
+                            className="w-full pl-9 pr-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-0"
+                          />
+                        </div>
+                        <div className="flex items-center border border-light-outline-variant rounded p-0.5 bg-light-surface-container-low">
+                          <button
+                            type="button"
+                            aria-label="Tampilan Grid"
+                            onClick={() => setMenuViewMode("grid")}
+                            className={`p-1.5 rounded ${menuViewMode === "grid" ? "bg-light-primary text-light-on-primary" : "text-light-on-surface-variant"}`}
+                          >
+                            <span className="material-symbols-outlined text-title-md" aria-hidden="true">grid_view</span>
+                          </button>
+                          <button
+                            type="button"
+                            aria-label="Tampilan List"
+                            onClick={() => setMenuViewMode("list")}
+                            className={`p-1.5 rounded ${menuViewMode === "list" ? "bg-light-primary text-light-on-primary" : "text-light-on-surface-variant"}`}
+                          >
+                            <span className="material-symbols-outlined text-title-md" aria-hidden="true">view_list</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Menu Grid / List */}
+                    {menuViewMode === "grid" ? (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+                        {filteredMenu.map((item) => (
+                          <article
+                            key={item.id}
+                            data-component-id="card-action"
+                            data-component-type="card"
+                            data-component-variant="action"
+                            className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full"
+                          >
+                            <div>
+                              <div className="relative h-44 bg-light-surface-container-low">
+                                <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
+                                <span
+                                  className={`absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-label-sm ${item.available ? "bg-light-primary text-light-on-primary" : "bg-light-error text-light-on-error"
+                                    }`}
+                                >
+                                  {item.available ? "Tersedia" : "Habis"}
+                                </span>
+                              </div>
+                              <div className="p-4 flex flex-col gap-1">
+                                <span className="text-label-sm uppercase text-light-outline tracking-wider">{item.category}</span>
+                                <h2 className="font-headline text-title-lg text-light-on-surface">{item.name}</h2>
+                                <p className="text-title-md text-light-primary tabular-nums mt-1">{formatRupiah(item.price)}</p>
+                              </div>
+                            </div>
+
+                            <footer className="px-4 py-3 border-t border-light-outline-variant bg-light-surface-container-low/50 flex items-center justify-between gap-2">
+                              <button
+                                type="button"
+                                onClick={() => toggleMenuStock(item.id)}
+                                className="inline-flex items-center gap-1.5 text-label-md text-light-on-surface-variant hover:text-light-primary"
+                              >
+                                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                                  {item.available ? "toggle_on" : "toggle_off"}
+                                </span>
+                                <span>Toggle Stok</span>
+                              </button>
+                              <div className="flex items-center gap-1">
+                                <button
+                                  type="button"
+                                  aria-label={`Edit ${item.name}`}
+                                  onClick={() => setMenuModal({ mode: "edit", item: { ...item } })}
+                                  className="p-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container"
+                                >
+                                  <span className="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  aria-label={`Hapus ${item.name}`}
+                                  onClick={() => deleteMenuItem(item.id)}
+                                  className="p-1.5 rounded text-light-error hover:bg-danger-bg"
+                                >
+                                  <span className="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                                </button>
+                              </div>
+                            </footer>
+                          </article>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+                        <table className="w-full text-left border-collapse">
+                          <thead className="bg-light-surface-container-low border-b border-light-outline-variant">
+                            <tr>
+                              <th className="px-4 py-3 text-label-sm uppercase text-light-outline">MENU</th>
+                              <th className="px-4 py-3 text-label-sm uppercase text-light-outline">KATEGORI</th>
+                              <th className="px-4 py-3 text-label-sm uppercase text-light-outline">HARGA</th>
+                              <th className="px-4 py-3 text-label-sm uppercase text-light-outline">STATUS</th>
+                              <th className="px-4 py-3 text-label-sm uppercase text-light-outline text-right">AKSI</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-light-outline-variant">
+                            {filteredMenu.map((item) => (
+                              <tr key={item.id}>
+                                <td className="px-4 py-3 flex items-center gap-3">
+                                  <img src={item.image} alt={item.name} className="w-10 h-10 rounded object-cover" />
+                                  <span className="font-semibold text-light-on-surface">{item.name}</span>
+                                </td>
+                                <td className="px-4 py-3 text-body-md text-light-outline">{item.category}</td>
+                                <td className="px-4 py-3 text-label-lg text-light-primary tabular-nums">{formatRupiah(item.price)}</td>
+                                <td className="px-4 py-3">
+                                  <span className={`px-2.5 py-0.5 rounded-full text-label-sm ${item.available ? "bg-success-bg text-success-text" : "bg-danger-bg text-danger-text"}`}>
+                                    {item.available ? "Tersedia" : "Habis"}
+                                  </span>
+                                </td>
+                                <td className="px-4 py-3 text-right">
+                                  <button type="button" onClick={() => toggleMenuStock(item.id)} className="text-label-md text-light-primary mr-3">
+                                    Toggle Stok
+                                  </button>
+                                  <button type="button" onClick={() => deleteMenuItem(item.id)} className="text-label-md text-light-error">
+                                    Hapus
+                                  </button>
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* ========================================================= */}
+                {/* PAGE 4: LOG INVENTARIS & STOK                             */}
+                {/* ========================================================= */}
+                {activePage === "inventaris" && invSubView === "list" && (
+                  <div className="flex flex-col gap-6">
+                    {/* Header */}
+                    <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                      <div>
+                        <p className="text-label-sm uppercase tracking-wider text-light-primary mb-1">MANAJEMEN LOGISTIK</p>
+                        <h1 className="font-headline text-headline-lg text-light-on-surface">Log Inventaris & Stok</h1>
+                        <p className="text-body-md text-light-outline mt-1">
+                          Pantau ketersediaan bahan baku dan riwayat mutasi stok secara real-time.
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-3">
+                        <button
+                          type="button"
+                          onClick={() => triggerToast("Mode Stock Opname diaktifkan.")}
+                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-label-lg text-light-on-surface hover:bg-light-surface-container"
+                        >
+                          <span className="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+                          Sesuaikan Stok (Opname)
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setInvSubView("tambah")}
+                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary text-label-lg hover:opacity-95"
+                        >
+                          <span className="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                          <span>Tambah Stok Masuk</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* 4 KPI Cards */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                      <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5">
+                        <p className="text-label-sm uppercase text-light-outline">TOTAL JENIS BARANG</p>
+                        <p className="font-headline text-headline-md text-light-on-surface tabular-nums mt-1">
+                          48 <span className="text-body-md font-normal text-light-outline">Item</span>
+                        </p>
+                        <p className="text-body-sm text-light-primary mt-2">+3 item baru bulan ini</p>
+                      </div>
+                      <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5">
+                        <p className="text-label-sm uppercase text-light-outline">STOK AMAN</p>
+                        <p className="font-headline text-headline-md text-light-on-surface tabular-nums mt-1">
+                          40 <span className="text-body-md font-normal text-light-outline">Item</span>
+                        </p>
+                        <p className="text-body-sm text-light-primary mt-2">83.3% dari total stok</p>
+                      </div>
+                      <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5">
+                        <p className="text-label-sm uppercase text-light-outline">STOK MENIPIS / KRITIS</p>
+                        <p className="font-headline text-headline-md text-light-error tabular-nums mt-1">
+                          5 <span className="text-body-md font-normal text-light-outline">Item</span>
+                        </p>
+                        <span className="inline-block mt-2 px-2.5 py-1 rounded bg-danger-bg text-danger-text text-label-sm">
+                          Perlu Restock Segera
+                        </span>
+                      </div>
+                      <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5">
+                        <p className="text-label-sm uppercase text-light-outline">STOK HABIS</p>
+                        <p className="font-headline text-headline-md text-light-error tabular-nums mt-1">
+                          3 <span className="text-body-md font-normal text-light-outline">Item</span>
+                        </p>
+                        <span className="inline-block mt-2 px-2.5 py-1 rounded bg-danger-bg text-danger-text text-label-sm">
+                          Tindakan Diperlukan
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Filter Bar */}
+                    <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                      <div className="relative flex-1 max-w-sm">
+                        <span className="material-symbols-outlined text-light-outline text-title-md absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">
+                          search
+                        </span>
+                        <input
+                          type="text"
+                          value={invSearch}
+                          onChange={(e) => setInvSearch(e.target.value)}
+                          placeholder="Cari nama bahan atau SKU..."
+                          className="w-full pl-9 pr-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-0"
+                        />
+                      </div>
+                      <div className="flex flex-wrap items-center gap-3">
+                        <label className="flex items-center gap-2 text-body-sm text-light-outline">
+                          Kategori:
+                          <select
+                            value={invCategory}
+                            onChange={(e) => setInvCategory(e.target.value)}
+                            className="rounded bg-light-surface-container-low border border-light-outline-variant text-label-md text-light-on-surface py-1.5 px-3"
+                          >
+                            <option>Semua Kategori</option>
+                            <option>Bahan Utama</option>
+                            <option>Minuman & Sirup</option>
+                            <option>Bumbu & Saus</option>
+                          </select>
+                        </label>
+                        <label className="flex items-center gap-2 text-body-sm text-light-outline">
+                          Status:
+                          <select
+                            value={invStatus}
+                            onChange={(e) => setInvStatus(e.target.value)}
+                            className="rounded bg-light-surface-container-low border border-light-outline-variant text-label-md text-light-on-surface py-1.5 px-3"
+                          >
+                            <option>Semua Status</option>
+                            <option>Aman</option>
+                            <option>Kritis</option>
+                            <option>Habis</option>
+                          </select>
+                        </label>
+                      </div>
+                    </div>
+
+                    {/* Daftar Bahan Baku & Stok Table */}
+                    <section className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+                      <div className="px-5 py-4 border-b border-light-outline-variant flex items-center justify-between">
+                        <h2 className="font-headline text-title-lg text-light-on-surface">Daftar Bahan Baku & Stok</h2>
+                        <span className="text-body-sm text-light-outline">Menampilkan {filteredInventory.length} dari 48 item</span>
+                      </div>
+                      <div className="overflow-x-auto">
+                        <table className="w-full text-left border-collapse">
+                          <thead className="bg-light-surface-container-low border-b border-light-outline-variant">
+                            <tr>
+                              <th className="px-4 py-3 text-label-sm uppercase text-light-outline">SKU</th>
+                              <th className="px-4 py-3 text-label-sm uppercase text-light-outline">NAMA BAHAN</th>
+                              <th className="px-4 py-3 text-label-sm uppercase text-light-outline">KATEGORI</th>
+                              <th className="px-4 py-3 text-label-sm uppercase text-light-outline">STOK SAAT INI</th>
+                              <th className="px-4 py-3 text-label-sm uppercase text-light-outline">BATAS MIN.</th>
+                              <th className="px-4 py-3 text-label-sm uppercase text-light-outline">STATUS STOK</th>
+                              <th className="px-4 py-3 text-label-sm uppercase text-light-outline text-right">AKSI</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-light-outline-variant">
+                            {filteredInventory.map((row) => (
+                              <tr key={row.sku} className="hover:bg-light-surface-container-low/60">
+                                <td className="px-4 py-3 font-mono text-mono-md text-light-primary">{row.sku}</td>
+                                <td className="px-4 py-3 font-semibold text-light-on-surface">{row.name}</td>
+                                <td className="px-4 py-3 text-body-md text-light-outline">{row.category}</td>
+                                <td className="px-4 py-3 font-semibold tabular-nums">
+                                  <span className={row.status === "Aman" ? "text-light-on-surface" : "text-light-error"}>
+                                    {row.stock}
+                                  </span>{" "}
+                                  <span className="text-body-sm font-normal text-light-outline">{row.unit}</span>
+                                </td>
+                                <td className="px-4 py-3 text-body-md text-light-outline tabular-nums">
+                                  {row.minStock} {row.unit}
+                                </td>
+                                <td className="px-4 py-3">
+                                  <span
+                                    className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm ${row.status === "Aman" ? "bg-success-bg text-success-text" : "bg-danger-bg text-danger-text"
+                                      }`}
+                                  >
+                                    • {row.status}
+                                  </span>
+                                </td>
+                                <td className="px-4 py-3 text-right">
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setRestockForm((f) => ({ ...f, sku: row.sku }));
+                                      setInvSubView("tambah");
+                                    }}
+                                    className="p-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container"
+                                    title="Tambah stok"
+                                  >
+                                    <span className="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                                  </button>
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </section>
+
+                    {/* Riwayat Mutasi Stok Terbaru */}
+                    <section className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+                      <div className="px-5 py-4 border-b border-light-outline-variant flex items-center justify-between">
+                        <h2 className="font-headline text-title-lg text-light-on-surface">Riwayat Mutasi Stok Terbaru</h2>
+                        <button type="button" onClick={() => triggerToast("Menampilkan log mutasi lengkap.")} className="text-label-md text-light-primary hover:underline">
+                          Lihat Semua Log →
+                        </button>
+                      </div>
+                      <div className="overflow-x-auto">
+                        <table className="w-full text-left border-collapse">
+                          <thead className="bg-light-surface-container-low border-b border-light-outline-variant">
+                            <tr>
+                              <th className="px-4 py-3 text-label-sm uppercase text-light-outline">WAKTU</th>
+                              <th className="px-4 py-3 text-label-sm uppercase text-light-outline">SKU / NAMA BARANG</th>
+                              <th className="px-4 py-3 text-label-sm uppercase text-light-outline">TIPE MUTASI</th>
+                              <th className="px-4 py-3 text-label-sm uppercase text-light-outline text-right">JUMLAH</th>
+                              <th className="px-4 py-3 text-label-sm uppercase text-light-outline text-right">OLEH STAF</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-light-outline-variant">
+                            {mutations.map((m, idx) => (
+                              <tr key={idx}>
+                                <td className="px-4 py-3 text-body-sm text-light-outline whitespace-nowrap">{m.time}</td>
+                                <td className="px-4 py-3 font-semibold text-light-on-surface">{m.item}</td>
+                                <td className="px-4 py-3">
+                                  <span className={`px-2.5 py-0.5 rounded-full text-label-sm ${m.type === "Masuk" ? "bg-success-bg text-success-text" : "bg-danger-bg text-danger-text"}`}>
+                                    {m.type}
+                                  </span>
+                                </td>
+                                <td className={`px-4 py-3 text-label-lg tabular-nums text-right ${m.qty.startsWith("+") ? "text-light-primary" : "text-light-error"}`}>
+                                  {m.qty}
+                                </td>
+                                <td className="px-4 py-3 text-body-md text-light-outline text-right">{m.staff}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </section>
+                  </div>
+                )}
+
+                {/* ========================================================= */}
+                {/* PAGE 4B: TAMBAH STOK MASUK (SUB-VIEW)                     */}
+                {/* ========================================================= */}
+                {activePage === "inventaris" && invSubView === "tambah" && (
+                  <div className="flex flex-col gap-6">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div>
+                        <button
+                          type="button"
+                          onClick={() => setInvSubView("list")}
+                          className="text-label-md text-light-on-surface-variant hover:text-light-primary mb-2 inline-flex items-center gap-1"
+                        >
+                          ← Kembali ke Log Inventaris
+                        </button>
+                        <h1 className="font-headline text-headline-lg text-light-on-surface">Tambah Stok Masuk</h1>
+                        <p className="text-body-md text-light-outline mt-1">
+                          Catat penambahan stok bahan baku baru dari supplier atau gudang pusat.
+                        </p>
+                      </div>
+                      <span className="px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface-variant self-start">
+                        29 September 2026 pukul 00.31.20 WIB
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                      {/* Formulir Penerimaan Barang */}
+                      <form
+                        onSubmit={handleRestockSubmit}
+                        className="lg:col-span-8 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-5"
+                      >
+                        <h2 className="font-headline text-title-lg text-light-on-surface">Formulir Penerimaan Barang</h2>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          <label className="flex flex-col gap-1.5">
+                            <span className="text-label-md text-light-on-surface">Pilih Bahan Baku / SKU</span>
+                            <select
+                              value={restockForm.sku}
+                              onChange={(e) => setRestockForm({ ...restockForm, sku: e.target.value })}
+                              className="rounded bg-light-surface-container-low border border-light-outline-variant px-3 py-2 text-body-md"
+                            >
+                              {inventory.map((i) => (
+                                <option key={i.sku} value={i.sku}>
+                                  {i.sku} — {i.name}
+                                </option>
+                              ))}
+                            </select>
+                          </label>
+
+                          <label className="flex flex-col gap-1.5">
+                            <span className="text-label-md text-light-on-surface">Jumlah Stok Masuk ({selectedRestockSku.unit})</span>
+                            <input
+                              type="number"
+                              min="1"
+                              value={restockForm.qty}
+                              onChange={(e) => setRestockForm({ ...restockForm, qty: e.target.value })}
+                              className="rounded bg-light-surface-container-low border border-light-outline-variant px-3 py-2 text-body-md tabular-nums"
+                            />
+                          </label>
+
+                          <label className="flex flex-col gap-1.5">
+                            <span className="text-label-md text-light-on-surface">Nomor Faktur / Nota</span>
+                            <input
+                              type="text"
+                              value={restockForm.invoice}
+                              onChange={(e) => setRestockForm({ ...restockForm, invoice: e.target.value })}
+                              placeholder="Contoh: INV/2023/10/9982"
+                              className="rounded bg-light-surface-container-low border border-light-outline-variant px-3 py-2 text-body-md"
+                            />
+                          </label>
+
+                          <label className="flex flex-col gap-1.5">
+                            <span className="text-label-md text-light-on-surface">Nama Supplier</span>
+                            <select
+                              value={restockForm.supplier}
+                              onChange={(e) => setRestockForm({ ...restockForm, supplier: e.target.value })}
+                              className="rounded bg-light-surface-container-low border border-light-outline-variant px-3 py-2 text-body-md"
+                            >
+                              <option>PT Indofood</option>
+                              <option>Agen Telur Nusantara</option>
+                              <option>CV Tirta Kristal</option>
+                              <option>Pasar Induk Kramat Jati</option>
+                            </select>
+                          </label>
+
+                          <label className="flex flex-col gap-1.5">
+                            <span className="text-label-md text-light-on-surface">Tanggal & Waktu Penerimaan</span>
+                            <input
+                              type="text"
+                              value={restockForm.date}
+                              onChange={(e) => setRestockForm({ ...restockForm, date: e.target.value })}
+                              className="rounded bg-light-surface-container-low border border-light-outline-variant px-3 py-2 text-body-md"
+                            />
+                          </label>
+
+                          <label className="flex flex-col gap-1.5">
+                            <span className="text-label-md text-light-on-surface">Harga Beli Total (Rp)</span>
+                            <input
+                              type="number"
+                              value={restockForm.totalPrice}
+                              onChange={(e) => setRestockForm({ ...restockForm, totalPrice: e.target.value })}
+                              className="rounded bg-light-surface-container-low border border-light-outline-variant px-3 py-2 text-body-md tabular-nums"
+                            />
+                          </label>
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+                          <div className="bg-light-surface-container-low border border-light-outline-variant rounded p-3 flex items-center gap-3">
+                            <span className="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-bold">
+                              B
+                            </span>
+                            <div>
+                              <p className="text-label-lg text-light-on-surface">Budi</p>
+                              <p className="text-body-sm text-light-outline">Bagian Gudang & Logistik</p>
+                            </div>
+                          </div>
+                          <textarea
+                            rows="2"
+                            value={restockForm.note}
+                            onChange={(e) => setRestockForm({ ...restockForm, note: e.target.value })}
+                            placeholder="Contoh: Kondisi dus baik, diterima tanpa cacat..."
+                            className="rounded bg-light-surface-container-low border border-light-outline-variant px-3 py-2 text-body-md"
+                          />
+                        </div>
+
+                        <div className="flex items-center justify-end gap-3 pt-2">
+                          <button
+                            type="button"
+                            onClick={() => setInvSubView("list")}
+                            className="px-4 py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-label-lg text-light-on-surface"
+                          >
+                            Batal
+                          </button>
+                          <button
+                            type="submit"
+                            className="px-5 py-2 rounded bg-light-primary text-light-on-primary text-label-lg hover:opacity-95"
+                          >
+                            Simpan & Perbarui Stok
+                          </button>
+                        </div>
+                      </form>
+
+                      {/* Right Column: Pratinjau Entri + Panduan */}
+                      <div className="lg:col-span-4 flex flex-col gap-4">
+                        <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-3">
+                          <div className="flex items-center justify-between">
+                            <h3 className="font-headline text-title-md text-light-on-surface">Pratinjau Entri</h3>
+                            <span className="px-2.5 py-0.5 rounded bg-success-bg text-success-text text-label-sm">Siap Simpan</span>
+                          </div>
+                          <div className="divide-y divide-light-outline-variant text-body-sm">
+                            <div className="py-2 flex justify-between"><span className="text-light-outline">SKU Barang:</span><span className="font-semibold">{selectedRestockSku.sku}</span></div>
+                            <div className="py-2 flex justify-between"><span className="text-light-outline">Nama Bahan:</span><span className="font-semibold">{selectedRestockSku.name}</span></div>
+                            <div className="py-2 flex justify-between"><span className="text-light-outline">Jumlah Masuk:</span><span className="font-semibold text-light-primary">+{restockForm.qty} {selectedRestockSku.unit}</span></div>
+                            <div className="py-2 flex justify-between"><span className="text-light-outline">No. Faktur:</span><span className="font-mono">{restockForm.invoice}</span></div>
+                            <div className="py-2 flex justify-between"><span className="text-light-outline">Supplier:</span><span>{restockForm.supplier}</span></div>
+                            <div className="py-2 flex justify-between"><span className="font-semibold">Estimasi Total:</span><span className="font-semibold text-light-primary tabular-nums">{formatRupiah(restockForm.totalPrice)}</span></div>
+                          </div>
+                          <p className="text-body-sm bg-light-surface-variant text-light-on-surface-variant p-3 rounded">
+                            Stok akan langsung ditambahkan ke inventaris utama dan tercatat dalam log audit otomatis setelah tombol simpan ditekan.
+                          </p>
+                        </div>
+
+                        <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5">
+                          <h3 className="font-headline text-title-md text-light-on-surface mb-2">Panduan Cepat Restock</h3>
+                          <ul className="text-body-sm text-light-outline flex flex-col gap-2 list-disc pl-4">
+                            <li>Pastikan nomor faktur sesuai dengan fisik nota dari supplier.</li>
+                            <li>Periksa kembali satuan barang (Dus, Pcs, Karung) sebelum input jumlah.</li>
+                            <li>Harga total dihitung bersih termasuk pajak jika ada.</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* ========================================================= */}
+                {/* PAGE 5: PENGATURAN AKUN                                   */}
+                {/* ========================================================= */}
+                {activePage === "pengaturan" && (
+                  <div className="flex flex-col gap-6">
+                    {/* Top Outlet Header Banner */}
+                    <section className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                      <div className="flex items-center gap-4">
+                        <div className="w-14 h-14 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+                          <span className="material-symbols-outlined text-headline-md" aria-hidden="true">restaurant</span>
+                        </div>
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <span className="px-2 py-0.5 rounded bg-success-bg text-success-text text-label-sm">OUTLET UTAMA</span>
+                            <span className="text-body-sm text-light-outline">• ID: ANT-JKT-01</span>
+                          </div>
+                          <h1 className="font-headline text-headline-md text-light-on-surface mt-0.5">CAELORA</h1>
+                          <p className="text-body-sm text-light-outline">Jl. Senopati Raya No. 45, Kebayoran Baru, Jakarta Selatan</p>
+                        </div>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-3">
+                        <div className="px-4 py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-right">
+                          <p className="text-label-sm text-light-outline">Status Langganan</p>
+                          <p className="text-label-md text-light-primary">Enterprise Active</p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => triggerToast("Perubahan pengaturan outlet berhasil disimpan.")}
+                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary text-label-lg hover:opacity-95"
+                        >
+                          <span className="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
+                          Simpan Perubahan
+                        </button>
+                      </div>
+                    </section>
+
+                    {/* Sub-Tabs */}
+                    <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-2 flex flex-wrap gap-2">
+                      {[
+                        { id: "profil", label: "Profil Restoran & Outlet", icon: "store" },
+                        { id: "staf", label: "Manajemen Staf & Peran", icon: "badge" },
+                        { id: "pembayaran", label: "Pembayaran & Integrasi", icon: "credit_card" },
+                        { id: "keamanan", label: "Keamanan & Sandi", icon: "lock" },
+                      ].map((t) => (
+                        <button
+                          key={t.id}
+                          type="button"
+                          onClick={() => setSettingsTab(t.id)}
+                          className={`flex-1 min-w-fit inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded text-label-md transition-colors ${settingsTab === t.id
+                              ? "bg-light-primary text-light-on-primary"
+                              : "text-light-on-surface-variant hover:bg-light-surface-container-low"
+                            }`}
+                        >
+                          <span className="material-symbols-outlined text-title-md" aria-hidden="true">{t.icon}</span>
+                          <span>{t.label}</span>
+                        </button>
+                      ))}
+                    </div>
+
+                    {/* TAB 1: Profil Restoran & Outlet */}
+                    {settingsTab === "profil" && (
+                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                        <div className="lg:col-span-8 flex flex-col gap-6">
+                          <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+                            <h2 className="font-headline text-title-lg text-light-on-surface">Informasi Umum Outlet</h2>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                              <label className="flex flex-col gap-1">
+                                <span className="text-label-md text-light-outline">Nama Restoran / Outlet</span>
+                                <input
+                                  type="text"
+                                  value={outletForm.name}
+                                  onChange={(e) => setOutletForm({ ...outletForm, name: e.target.value })}
+                                  className="rounded bg-light-surface-container-low border border-light-outline-variant px-3 py-2 text-body-md"
+                                />
+                              </label>
+                              <label className="flex flex-col gap-1">
+                                <span className="text-label-md text-light-outline">Nomor Telepon / WhatsApp</span>
+                                <input
+                                  type="text"
+                                  value={outletForm.phone}
+                                  onChange={(e) => setOutletForm({ ...outletForm, phone: e.target.value })}
+                                  className="rounded bg-light-surface-container-low border border-light-outline-variant px-3 py-2 text-body-md"
+                                />
+                              </label>
+                            </div>
+                            <label className="flex flex-col gap-1">
+                              <span className="text-label-md text-light-outline">Alamat Lengkap</span>
+                              <textarea
+                                rows="2"
+                                value={outletForm.address}
+                                onChange={(e) => setOutletForm({ ...outletForm, address: e.target.value })}
+                                className="rounded bg-light-surface-container-low border border-light-outline-variant px-3 py-2 text-body-md"
+                              />
+                            </label>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                              <label className="flex flex-col gap-1">
+                                <span className="text-label-md text-light-outline">Email Bisnis</span>
+                                <input
+                                  type="email"
+                                  value={outletForm.email}
+                                  onChange={(e) => setOutletForm({ ...outletForm, email: e.target.value })}
+                                  className="rounded bg-light-surface-container-low border border-light-outline-variant px-3 py-2 text-body-md"
+                                />
+                              </label>
+                              <label className="flex flex-col gap-1">
+                                <span className="text-label-md text-light-outline">Kategori F&B</span>
+                                <input
+                                  type="text"
+                                  value={outletForm.category}
+                                  onChange={(e) => setOutletForm({ ...outletForm, category: e.target.value })}
+                                  className="rounded bg-light-surface-container-low border border-light-outline-variant px-3 py-2 text-body-md"
+                                />
+                              </label>
+                            </div>
+                          </div>
+
+                          <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-3">
+                            <h2 className="font-headline text-title-lg text-light-on-surface">Jam Operasional Harian</h2>
+                            <div className="flex flex-wrap items-center justify-between gap-3 bg-light-surface-container-low p-3 rounded">
+                              <span className="font-semibold text-body-md">Senin - Jumat</span>
+                              <div className="flex items-center gap-2 text-body-md">
+                                <span className="px-3 py-1 bg-light-surface-container-lowest border border-light-outline-variant rounded">08:00 AM</span>
+                                <span className="text-light-outline">s/d</span>
+                                <span className="px-3 py-1 bg-light-surface-container-lowest border border-light-outline-variant rounded">11:00 PM</span>
+                              </div>
+                            </div>
+                            <div className="flex flex-wrap items-center justify-between gap-3 bg-light-surface-container-low p-3 rounded">
+                              <span className="font-semibold text-body-md">Sabtu - Minggu</span>
+                              <div className="flex items-center gap-2 text-body-md">
+                                <span className="px-3 py-1 bg-light-surface-container-lowest border border-light-outline-variant rounded">09:00 AM</span>
+                                <span className="text-light-outline">s/d</span>
+                                <span className="px-3 py-1 bg-light-surface-container-lowest border border-light-outline-variant rounded">12:00 AM</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="lg:col-span-4 flex flex-col gap-4">
+                          <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-3">
+                            <h3 className="font-headline text-title-md text-light-on-surface">Logo & Brand Visual</h3>
+                            <button
+                              type="button"
+                              onClick={() => triggerToast("Dialog unggah logo dibuka.")}
+                              className="h-40 rounded border-2 border-dashed border-light-outline-variant bg-light-surface-container-low flex flex-col items-center justify-center gap-1 hover:border-light-primary"
+                            >
+                              <span className="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">add_photo_alternate</span>
+                              <span className="text-label-md text-light-on-surface">Unggah Logo Baru</span>
+                              <span className="text-body-sm text-light-outline">PNG, JPG max 2MB</span>
+                            </button>
+                            <p className="text-body-sm text-light-outline">
+                              Logo ini akan otomatis tampil pada struk cetak kasir, dashboard self-service, dan laporan digital pelanggan.
+                            </p>
+                          </div>
+                          <div className="bg-light-surface-variant border border-light-outline-variant rounded-md p-5">
+                            <h3 className="text-label-lg text-light-primary mb-1">Tips Cepat</h3>
+                            <p className="text-body-sm text-light-on-surface-variant">
+                              Pastikan nomor telepon dan alamat WhatsApp aktif agar sistem notifikasi pesanan otomatis ke pelanggan berjalan lancar tanpa kendala.
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* TAB 2: Manajemen Staf & Peran */}
+                    {settingsTab === "staf" && (
+                      <div className="flex flex-col gap-4">
+                        <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-wrap items-center justify-between gap-4">
+                          <div>
+                            <h2 className="font-headline text-title-lg text-light-on-surface">Drekapan Staf & Hak Akses</h2>
+                            <p className="text-body-sm text-light-outline">Kelola kasir, staf gudang, supervisor, dan manajer operasional outlet.</p>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setStaffModal({
+                                mode: "add",
+                                staff: {
+                                  name: "",
+                                  role: "Kasir",
+                                  contact: "",
+                                  pinRaw: "",
+                                  status: "Aktif",
+                                },
+                              })
+                            }
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary text-label-lg hover:opacity-95"
+                          >
+                            <span className="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+                            <span>Tambah Staf Baru</span>
+                          </button>
+                        </div>
+
+                        <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+                          <table className="w-full text-left border-collapse">
+                            <thead className="bg-light-surface-container-low border-b border-light-outline-variant">
+                              <tr>
+                                <th className="px-4 py-3 text-label-sm uppercase text-light-outline">Nama Staf</th>
+                                <th className="px-4 py-3 text-label-sm uppercase text-light-outline">Peran (Role)</th>
+                                <th className="px-4 py-3 text-label-sm uppercase text-light-outline">Kontak</th>
+                                <th className="px-4 py-3 text-label-sm uppercase text-light-outline">Status</th>
+                                <th className="px-4 py-3 text-label-sm uppercase text-light-outline text-right">Aksi</th>
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-light-outline-variant">
+                              {staffList.map((staf) => (
+                                <tr key={staf.id}>
+                                  <td className="px-4 py-3 flex items-center gap-3">
+                                    <span className="w-9 h-9 rounded-full bg-light-primary-container text-light-primary flex items-center justify-center font-bold text-label-md">
+                                      {staf.initials}
+                                    </span>
+                                    <div>
+                                      <p className="font-semibold text-light-on-surface">{staf.name}</p>
+                                      <p className="text-body-sm text-light-outline">PIN: {staf.pin}</p>
+                                    </div>
+                                  </td>
+                                  <td className="px-4 py-3">
+                                    <span className="px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm">
+                                      {staf.role}
+                                    </span>
+                                  </td>
+                                  <td className="px-4 py-3 text-body-md text-light-on-surface">{staf.contact}</td>
+                                  <td className="px-4 py-3">
+                                    <span className={`px-2.5 py-0.5 rounded-full text-label-sm ${staf.status === "Aktif" ? "bg-success-bg text-success-text" : "bg-danger-bg text-danger-text"}`}>
+                                      • {staf.status}
+                                    </span>
+                                  </td>
+                                  <td className="px-4 py-3 text-right">
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        setStaffModal({
+                                          mode: "edit",
+                                          staff: {
+                                            id: staf.id,
+                                            name: staf.name,
+                                            role: staf.role,
+                                            contact: staf.contact,
+                                            pinRaw: staf.pin.slice(-4),
+                                            status: staf.status,
+                                          },
+                                        })
+                                      }
+                                      className="p-1.5 text-light-on-surface-variant hover:text-light-primary"
+                                      aria-label={`Edit ${staf.name}`}
+                                    >
+                                      <span className="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        setStaffList((prev) => prev.filter((s) => s.id !== staf.id));
+                                        triggerToast(`${staf.name} dihapus dari daftar staf.`);
+                                      }}
+                                      className="p-1.5 text-light-error"
+                                      aria-label={`Hapus ${staf.name}`}
+                                    >
+                                      <span className="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                                    </button>
+                                  </td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* TAB 3: Pembayaran & Integrasi */}
+                    {settingsTab === "pembayaran" && (
+                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                        <div className="lg:col-span-8 flex flex-col gap-6">
+                          <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-3">
+                            <h2 className="font-headline text-title-lg text-light-on-surface">Metode Pembayaran Digital</h2>
+                            <p className="text-body-sm text-light-outline mb-2">
+                              Aktifkan opsi pembayaran untuk kasir dan pemesanan mandiri pelanggan.
+                            </p>
+                            {paymentMethods.map((pm) => (
+                              <div key={pm.id} className="flex items-center justify-between gap-3 p-3 rounded bg-light-surface-container-low border border-light-outline-variant">
+                                <div className="flex items-center gap-3">
+                                  <span className="w-9 h-9 rounded bg-light-primary-container text-light-primary flex items-center justify-center">
+                                    <span className="material-symbols-outlined text-title-md" aria-hidden="true">{pm.icon}</span>
+                                  </span>
+                                  <div>
+                                    <p className="font-semibold text-body-md text-light-on-surface">{pm.name}</p>
+                                    <p className="text-body-sm text-light-outline">{pm.desc}</p>
+                                  </div>
+                                </div>
+                                <div className="flex items-center gap-3">
+                                  <span className={`px-2 py-0.5 rounded-full text-label-sm ${pm.enabled ? "bg-success-bg text-success-text" : "bg-light-surface-container-high text-light-outline"}`}>
+                                    {pm.enabled ? "Aktif" : "Nonaktif"}
+                                  </span>
+                                  <button
+                                    type="button"
+                                    role="switch"
+                                    aria-checked={pm.enabled}
+                                    onClick={() => {
+                                      setPaymentMethods((prev) =>
+                                        prev.map((m) => (m.id === pm.id ? { ...m, enabled: !m.enabled } : m))
+                                      );
+                                      triggerToast(`${pm.name} ${!pm.enabled ? "diaktifkan" : "dinonaktifkan"}.`);
+                                    }}
+                                    className={`w-11 h-6 rounded-full p-0.5 transition-colors ${pm.enabled ? "bg-light-primary" : "bg-light-outline/40"}`}
+                                  >
+                                    <span className={`block w-5 h-5 rounded-full bg-light-surface-container-lowest transition-transform ${pm.enabled ? "translate-x-5" : "translate-x-0"}`} />
+                                  </button>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+
+                          <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+                            <h2 className="font-headline text-title-lg text-light-on-surface">Gateway Pembayaran & API</h2>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                              <div>
+                                <p className="text-label-md text-light-outline mb-1">Pilih Gateway Utama</p>
+                                <div className="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md">Midtrans Production</div>
+                              </div>
+                              <div>
+                                <p className="text-label-md text-light-outline mb-1">Environment Mode</p>
+                                <div className="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md">Production (Live)</div>
+                              </div>
+                            </div>
+                            <div>
+                              <p className="text-label-md text-light-outline mb-1">Server Key / API Secret</p>
+                              <div className="flex items-center justify-between px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md">
+                                <span>{showApiKey ? "SB-Mid-server-x891928310948asdf98" : "••••••••••••••••••••••••••••••••"}</span>
+                                <button type="button" onClick={() => setShowApiKey((v) => !v)} className="text-light-outline hover:text-light-primary">
+                                  <span className="material-symbols-outlined text-title-md" aria-hidden="true">{showApiKey ? "visibility_off" : "visibility"}</span>
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="lg:col-span-4 flex flex-col gap-4">
+                          <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-3">
+                            <h3 className="font-headline text-title-md text-light-on-surface">Struk & Nota Cetak</h3>
+                            <p className="text-body-sm text-light-outline">Bluetooth (EPOS-Thermal-80mm)</p>
+                            <div className="p-3 rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm">
+                              ANTRILESS CAFÉ & WARMINDO<br />Jl. Sudirman No. 45, Jakarta Selatan<br />Telp: 021-5558910
+                            </div>
+                            <div className="flex items-center justify-between pt-2">
+                              <span className="text-label-md text-light-on-surface">Cetak Struk Otomatis saat Lunas</span>
+                              <button
+                                type="button"
+                                onClick={() => setAutoPrintReceipt((v) => !v)}
+                                className={`w-11 h-6 rounded-full p-0.5 transition-colors ${autoPrintReceipt ? "bg-light-primary" : "bg-light-outline/40"}`}
+                              >
+                                <span className={`block w-5 h-5 rounded-full bg-light-surface-container-lowest transition-transform ${autoPrintReceipt ? "translate-x-5" : "translate-x-0"}`} />
+                              </button>
+                            </div>
+                          </div>
+                          <div className="bg-light-surface-variant border border-light-outline-variant rounded-md p-5">
+                            <h3 className="font-headline text-title-md text-light-primary mb-1">Sistem Pembayaran Aman</h3>
+                            <p className="text-body-sm text-light-on-surface-variant mb-3">
+                              Seluruh transaksi terenkripsi dengan standar keamanan tinggi PCI-DSS Level 1 dan pencatatan kasir real-time tanpa selisih.
+                            </p>
+                            <button type="button" onClick={() => navigateTo("laporan")} className="w-full py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-label-md text-light-primary">
+                              Lihat Log Transaksi
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* TAB 4: Keamanan & Sandi */}
+                    {settingsTab === "keamanan" && (
+                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                        <div className="lg:col-span-8 flex flex-col gap-6">
+                          <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+                            <h2 className="font-headline text-title-lg text-light-on-surface">Ubah Kata Sandi</h2>
+                            <label className="flex flex-col gap-1">
+                              <span className="text-label-md text-light-outline">Kata Sandi Saat Ini</span>
+                              <input type="password" defaultValue="••••••••••••" className="rounded bg-light-surface-container-low border border-light-outline-variant px-3 py-2" />
+                            </label>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                              <label className="flex flex-col gap-1">
+                                <span className="text-label-md text-light-outline">Kata Sandi Baru</span>
+                                <input type="password" placeholder="Minimal 8 karakter" className="rounded bg-light-surface-container-low border border-light-outline-variant px-3 py-2" />
+                              </label>
+                              <label className="flex flex-col gap-1">
+                                <span className="text-label-md text-light-outline">Konfirmasi Kata Sandi Baru</span>
+                                <input type="password" placeholder="Ulangi kata sandi baru" className="rounded bg-light-surface-container-low border border-light-outline-variant px-3 py-2" />
+                              </label>
+                            </div>
+                            <div className="flex justify-end">
+                              <button
+                                type="button"
+                                onClick={() => triggerToast("Kata sandi akun berhasil diperbarui.")}
+                                className="px-4 py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-label-lg text-light-on-surface hover:bg-light-surface-container"
+                              >
+                                Perbarui Sandi
+                              </button>
+                            </div>
+                          </div>
+
+                          <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex items-center justify-between gap-4">
+                            <div>
+                              <h3 className="font-headline text-title-md text-light-on-surface">Verifikasi Dua Langkah (2FA)</h3>
+                              <p className="text-body-sm text-light-outline">
+                                Kirim kode OTP via WhatsApp atau Email setiap kali ada upaya login dari perangkat baru.
+                              </p>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setTwoFactorEnabled((v) => !v);
+                                triggerToast(`Verifikasi 2FA ${!twoFactorEnabled ? "diaktifkan" : "dinonaktifkan"}.`);
+                              }}
+                              className={`w-11 h-6 rounded-full p-0.5 shrink-0 transition-colors ${twoFactorEnabled ? "bg-light-primary" : "bg-light-outline/40"}`}
+                            >
+                              <span className={`block w-5 h-5 rounded-full bg-light-surface-container-lowest transition-transform ${twoFactorEnabled ? "translate-x-5" : "translate-x-0"}`} />
+                            </button>
+                          </div>
+
+                          <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-3">
+                            <div className="flex items-center justify-between">
+                              <h3 className="font-headline text-title-lg text-light-on-surface">Sesi Aktif & Perangkat Terhubung</h3>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setSessions((prev) => prev.filter((s) => s.current));
+                                  triggerToast("Semua sesi perangkat lain diakhiri.");
+                                }}
+                                className="text-label-md text-light-primary hover:underline"
+                              >
+                                Akhiri Semua Sesi Lain
+                              </button>
+                            </div>
+                            {sessions.map((s) => (
+                              <div key={s.id} className="flex items-center justify-between gap-3 p-3 rounded bg-light-surface-container-low border border-light-outline-variant">
+                                <div className="flex items-center gap-3">
+                                  <span className="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">{s.icon}</span>
+                                  <div>
+                                    <p className="font-semibold text-body-md">
+                                      {s.device}{" "}
+                                      {s.badge && <span className="ml-1 px-2 py-0.5 rounded bg-success-bg text-success-text text-label-sm">{s.badge}</span>}
+                                    </p>
+                                    <p className="text-body-sm text-light-outline">{s.meta}</p>
+                                  </div>
+                                </div>
+                                {s.current ? (
+                                  <span className="text-label-md text-light-outline">Sesi Aktif</span>
+                                ) : (
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setSessions((prev) => prev.filter((x) => x.id !== s.id));
+                                      triggerToast(`Sesi ${s.device} diakhiri.`);
+                                    }}
+                                    className="text-label-md text-light-error hover:underline"
+                                  >
+                                    Akhiri Sesi
+                                  </button>
+                                )}
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="lg:col-span-4 flex flex-col gap-4">
+                          <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5">
+                            <h3 className="font-headline text-title-md text-light-on-surface mb-2">Tips Keamanan</h3>
+                            <ul className="text-body-sm text-light-outline flex flex-col gap-2 list-disc pl-4">
+                              <li>Gunakan kombinasi huruf besar, kecil, angka, dan simbol pada sandi Anda.</li>
+                              <li>Jangan pernah membagikan kode OTP login kepada siapa pun, termasuk staf internal.</li>
+                              <li>Segera akhiri sesi perangkat jika tablet kasir atau laptop operasional berpindah tangan.</li>
+                            </ul>
+                          </div>
+                          <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-3">
+                            <div className="flex items-center justify-between">
+                              <h3 className="font-headline text-title-md text-light-on-surface">Log Aktivitas Login</h3>
+                              <span className="text-label-sm text-light-primary">Terbaru</span>
+                            </div>
+                            <div className="text-body-sm flex flex-col gap-2.5">
+                              <div><p className="font-semibold text-light-on-surface">• Login Berhasil (POS Utama)</p><p className="text-light-outline">Hari ini, 08:30 WIB • IP: 182.253.11.90</p></div>
+                              <div><p className="font-semibold text-light-on-surface">• Perubahan Sandi Akun</p><p className="text-light-outline">12 Okt 2023, 14:15 WIB</p></div>
+                              <div><p className="font-semibold text-light-error">• Percobaan Login Gagal</p><p className="text-light-outline">10 Okt 2023, 21:04 WIB • IP: 36.85.12.4</p></div>
+                              <div><p className="font-semibold text-light-on-surface">• Aktifkan 2FA via WhatsApp</p><p className="text-light-outline">01 Okt 2023, 10:00 WIB</p></div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </main>
+            </div>
+
+            {/* ADD / EDIT MENU MODAL */}
+            {menuModal && (
+              <div className="fixed inset-0 z-50 bg-light-on-surface/50 flex items-center justify-center p-4">
+                <form
+                  onSubmit={saveMenuModal}
+                  className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 w-full max-w-md flex flex-col gap-4"
+                >
+                  <div className="flex items-center justify-between">
+                    <h2 className="font-headline text-title-lg text-light-on-surface">
+                      {menuModal.mode === "add" ? "Tambah Menu Baru" : "Edit Menu"}
+                    </h2>
+                    <button type="button" onClick={() => setMenuModal(null)} className="text-light-outline hover:text-light-on-surface">
+                      <span className="material-symbols-outlined" aria-hidden="true">close</span>
+                    </button>
+                  </div>
+
+                  <label className="flex flex-col gap-1">
+                    <span className="text-label-md text-light-on-surface">Nama Menu</span>
+                    <input
+                      type="text"
+                      required
+                      value={menuModal.item.name}
+                      onChange={(e) => setMenuModal({ ...menuModal, item: { ...menuModal.item, name: e.target.value } })}
+                      className="rounded bg-light-surface-container-low border border-light-outline-variant px-3 py-2 text-body-md"
+                    />
+                  </label>
+
+                  <div className="grid grid-cols-2 gap-3">
+                    <label className="flex flex-col gap-1">
+                      <span className="text-label-md text-light-on-surface">Kategori</span>
+                      <select
+                        value={menuModal.item.category}
+                        onChange={(e) => setMenuModal({ ...menuModal, item: { ...menuModal.item, category: e.target.value } })}
+                        className="rounded bg-light-surface-container-low border border-light-outline-variant px-3 py-2 text-body-md"
+                      >
+                        <option>Makanan Berat</option>
+                        <option>Minuman</option>
+                        <option>Camilan</option>
+                      </select>
+                    </label>
+                    <label className="flex flex-col gap-1">
+                      <span className="text-label-md text-light-on-surface">Harga (Rp)</span>
+                      <input
+                        type="number"
+                        required
+                        value={menuModal.item.price}
+                        onChange={(e) => setMenuModal({ ...menuModal, item: { ...menuModal.item, price: Number(e.target.value) } })}
+                        className="rounded bg-light-surface-container-low border border-light-outline-variant px-3 py-2 text-body-md tabular-nums"
+                      />
+                    </label>
+                  </div>
+
+                  <div className="flex justify-end gap-2 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => setMenuModal(null)}
+                      className="px-4 py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-label-lg"
+                    >
+                      Batal
+                    </button>
+                    <button type="submit" className="px-4 py-2 rounded bg-light-primary text-light-on-primary text-label-lg">
+                      Simpan Menu
+                    </button>
+                  </div>
+                </form>
+              </div>
+            )}
+
+            {/* ADD / EDIT STAFF MODAL */}
+            {staffModal && (
+              <div className="fixed inset-0 z-50 bg-light-on-surface/50 flex items-center justify-center p-4">
+                <form
+                  onSubmit={saveStaffModal}
+                  className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 w-full max-w-md flex flex-col gap-4"
+                >
+                  <div className="flex items-center justify-between">
+                    <h2 className="font-headline text-title-lg text-light-on-surface">
+                      {staffModal.mode === "add" ? "Tambah Staf Baru" : "Edit Data Staf"}
+                    </h2>
+                    <button type="button" onClick={() => setStaffModal(null)} className="text-light-outline hover:text-light-on-surface">
+                      <span className="material-symbols-outlined" aria-hidden="true">close</span>
+                    </button>
+                  </div>
+
+                  <label className="flex flex-col gap-1">
+                    <span className="text-label-md text-light-on-surface">Nama Lengkap Staf</span>
+                    <input
+                      type="text"
+                      required
+                      placeholder="Contoh: Andi Pratama"
+                      value={staffModal.staff.name}
+                      onChange={(e) => setStaffModal({ ...staffModal, staff: { ...staffModal.staff, name: e.target.value } })}
+                      className="rounded bg-light-surface-container-low border border-light-outline-variant px-3 py-2 text-body-md"
+                    />
+                  </label>
+
+                  <div className="grid grid-cols-2 gap-3">
+                    <label className="flex flex-col gap-1">
+                      <span className="text-label-md text-light-on-surface">Peran (Role)</span>
+                      <select
+                        value={staffModal.staff.role}
+                        onChange={(e) => setStaffModal({ ...staffModal, staff: { ...staffModal.staff, role: e.target.value } })}
+                        className="rounded bg-light-surface-container-low border border-light-outline-variant px-3 py-2 text-body-md"
+                      >
+                        <option>Manajer</option>
+                        <option>Supervisor</option>
+                        <option>Kasir</option>
+                        <option>Staf Gudang</option>
+                      </select>
+                    </label>
+
+                    <label className="flex flex-col gap-1">
+                      <span className="text-label-md text-light-on-surface">Status</span>
+                      <select
+                        value={staffModal.staff.status}
+                        onChange={(e) => setStaffModal({ ...staffModal, staff: { ...staffModal.staff, status: e.target.value } })}
+                        className="rounded bg-light-surface-container-low border border-light-outline-variant px-3 py-2 text-body-md"
+                      >
+                        <option>Aktif</option>
+                        <option>Cuti</option>
+                      </select>
+                    </label>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3">
+                    <label className="flex flex-col gap-1">
+                      <span className="text-label-md text-light-on-surface">Nomor Kontak / WA</span>
+                      <input
+                        type="text"
+                        required
+                        placeholder="+62 812-xxxx-xxxx"
+                        value={staffModal.staff.contact}
+                        onChange={(e) => setStaffModal({ ...staffModal, staff: { ...staffModal.staff, contact: e.target.value } })}
+                        className="rounded bg-light-surface-container-low border border-light-outline-variant px-3 py-2 text-body-md"
+                      />
+                    </label>
+
+                    <label className="flex flex-col gap-1">
+                      <span className="text-label-md text-light-on-surface">PIN Akses (4 Digit)</span>
+                      <input
+                        type="text"
+                        maxLength="4"
+                        required
+                        placeholder="1234"
+                        value={staffModal.staff.pinRaw}
+                        onChange={(e) => setStaffModal({ ...staffModal, staff: { ...staffModal.staff, pinRaw: e.target.value.replace(/\D/g, "") } })}
+                        className="rounded bg-light-surface-container-low border border-light-outline-variant px-3 py-2 text-body-md font-mono tabular-nums"
+                      />
+                    </label>
+                  </div>
+
+                  <div className="flex justify-end gap-2 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => setStaffModal(null)}
+                      className="px-4 py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-label-lg"
+                    >
+                      Batal
+                    </button>
+                    <button type="submit" className="px-4 py-2 rounded bg-light-primary text-light-on-primary text-label-lg">
+                      {staffModal.mode === "add" ? "Simpan Staf" : "Simpan Perubahan"}
+                    </button>
+                  </div>
+                </form>
+              </div>
+            )}
+
+            {/* TOAST NOTIFICATION */}
+            {toast && (
+              <div className="fixed bottom-5 right-5 z-50 bg-light-inverse-surface text-light-inverse-on-surface px-4 py-3 rounded-md flex items-center gap-2.5 text-label-md">
+                <span className="material-symbols-outlined text-light-inverse-primary text-title-md" aria-hidden="true">check_circle</span>
+                <span>{toast}</span>
+              </div>
+            )}
+          </div>
+        );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<AntrilessApp />);
+    </script>
+
+
+</body>
+
+</html>
